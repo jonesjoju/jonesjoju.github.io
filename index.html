@@ -1,0 +1,2078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jones Joju</title>
+<meta name="description" content="Jones Joju, Post-Doctoral Fellow, National Taiwan University. Seismic design of steel-concrete composite, steel and reinforced concrete structures.">
+<style>
+/* Layout: a wide page frame (80rem) under a sticky name-and-links bar. Each nav item shows one page. A research topic opens as a short page: prose beside its lead figures, then full-width photo strips. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f5f8;
+  --fg: #17202a;
+  --muted: #566271;
+  --line: #dde3ea;
+  --accent: #1c4f8c;
+  --accent-weak: #e8eef7;
+  --fig: #ffffff;
+  --scrim: rgba(12, 17, 23, 0.92);
+  --on-scrim: #eef2f6;
+
+  --f-display: Candara, Calibri, Carlito, Optima, "Segoe UI", sans-serif;
+  --f-body: "Book Antiqua", Palatino, "Palatino Linotype", "URW Palladio L", P052, "TeX Gyre Pagella", serif;
+  --f-mono: var(--f-body);
+
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.25rem;
+  --small: 0.875rem;
+  --tiny: 0.8125rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419;
+    --surface: #161d25;
+    --fg: #e3e8ee;
+    --muted: #9aa6b4;
+    --line: #27313c;
+    --accent: #8db4e6;
+    --accent-weak: #1a2637;
+    --fig: #f5f6f8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419;
+  --surface: #161d25;
+  --fg: #e3e8ee;
+  --muted: #9aa6b4;
+  --line: #27313c;
+  --accent: #8db4e6;
+  --accent-weak: #1a2637;
+  --fig: #f5f6f8;
+  color-scheme: dark;
+}
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 var(--step-0)/1.65 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.nb { white-space: nowrap; }
+
+.wrap { max-width: 80rem; margin: 0 auto; padding-inline: clamp(16px, 4vw, 32px); }
+
+/* ---------- top bar ---------- */
+.site-head {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.brand {
+  font: 600 1.4rem/1 var(--f-display);
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.nav-list { display: flex; gap: 2.25rem; }
+.nav-list a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font: 600 1.4rem/1 var(--f-display);
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  border-bottom: 2px solid transparent;
+}
+.nav-list a:hover { color: var(--accent); text-decoration: none; }
+.nav-list a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  font: 500 var(--small)/1 var(--f-body);
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+.menu-btn svg { width: 1rem; height: 1rem; }
+
+/* ---------- page frame ---------- */
+main.wrap { padding-block: 3rem 4.5rem; }
+.page { display: grid; gap: 3rem; }
+.page > * { min-width: 0; }
+.block { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 500 var(--tiny)/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* a structural grid-line bubble */
+.eyebrow::before {
+  content: "";
+  width: 0.65rem; height: 0.65rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  flex: none;
+}
+.eyebrow::after {
+  content: "";
+  width: 2.5rem; height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  flex: none;
+}
+
+h2.section {
+  font: 600 var(--step-1)/1.25 var(--f-display);
+  letter-spacing: 0.01em;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.lede { color: var(--muted); font-size: 1.0625rem; max-width: 56rem; }
+
+/* ---------- about ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3.5rem; align-items: center; }
+.position { font: 400 var(--step-2)/1.35 var(--f-display); color: var(--fg); }
+.office { color: var(--muted); font-size: 1.0625rem; }
+.skyline { margin: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
+.skyline img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; object-fit: cover; }
+@media (max-width: 640px) { .skyline img { aspect-ratio: 2.4 / 1; object-position: 47% 50%; } .position { font-size: var(--step-1); } }
+.hero-text { display: grid; gap: 1rem; min-width: 0; }
+.hero h1 {
+  font: 600 var(--step-3)/1.1 var(--f-display);
+  letter-spacing: -0.005em;
+}
+.affil { font-size: 1.1rem; line-height: 1.5; color: var(--fg); }
+.affil span { display: block; color: var(--muted); }
+.bio { max-width: 52rem; font-size: 1.0625rem; line-height: 1.7; }
+.portrait {
+  width: clamp(13rem, 22vw, 18rem);
+  max-width: 100%;
+  aspect-ratio: 5 / 6;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.interests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem 2rem; }
+.interests li { display: flex; gap: 0.7rem; align-items: baseline; }
+.interests li::before {
+  content: "";
+  width: 0.4rem; height: 0.4rem;
+  background: var(--accent);
+  flex: none;
+  transform: translateY(-0.15rem);
+}
+
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; align-items: start; }
+
+.rows { display: grid; }
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+.row:first-child { padding-top: 0.2rem; }
+.row:last-child { border-bottom: 0; }
+.row-main { display: grid; gap: 0.15rem; min-width: 0; }
+.role { font-weight: 600; }
+.org { color: var(--fg); display: inline-flex; align-items: center; gap: 0.3rem; width: fit-content; }
+a.org:hover { color: var(--accent); }
+.detail { font-size: var(--small); color: var(--muted); }
+.when {
+  order: -1;
+  font: 400 var(--small)/1.9 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ext { width: 0.7em; height: 0.7em; flex: none; color: var(--muted); }
+
+/* ---------- research overview: project list ---------- */
+.page-head { display: grid; gap: 1rem; }
+.page-head h1 { font: 600 var(--step-3)/1.1 var(--f-display); }
+
+.p-list { display: grid; }
+/* project cards on the Research page */
+.pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.pc-grid > li { display: grid; min-width: 0; }
+.pc { display: grid; grid-template-rows: auto auto auto 1fr auto; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.pc:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 8px 22px rgb(0 0 0 / 0.1); transform: translateY(-2px); }
+.pc-img { display: block; aspect-ratio: 3 / 2; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
+.pc-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.pc:hover .pc-img img { transform: scale(1.03); }
+.pc-meta { display: flex; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.15rem 0; font: 400 var(--tiny)/1.6 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.pc-meta .live { color: var(--accent); }
+.pc-title { padding: 0.4rem 1.15rem 0; font: 600 1.2rem/1.3 var(--f-display); letter-spacing: 0.005em; }
+.pc:hover .pc-title { color: var(--accent); }
+.pc-sum { padding: 0.5rem 1.15rem 0; font-size: 0.97rem; line-height: 1.5; color: var(--muted); }
+.pc-go { display: inline-flex; align-items: center; gap: 0.45rem; padding: 1rem 1.15rem 1.15rem; font: 600 0.97rem/1 var(--f-body); color: var(--accent); }
+.pc-go svg { width: 0.8rem; height: 0.8rem; transition: transform 0.15s; }
+.pc:hover .pc-go svg { transform: translateX(4px); }
+@media (max-width: 1000px) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pc-grid { grid-template-columns: 1fr; gap: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .pc, .pc-img img, .pc-go svg { transition: none; } .pc:hover, .pc:hover .pc-img img, .pc:hover .pc-go svg { transform: none; } }
+.p-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 11rem 0.8rem;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+}
+.p-list li:first-child .p-row { padding-top: 0.2rem; }
+.p-list li:last-child .p-row { border-bottom: 0; }
+.p-row:hover { text-decoration: none; }
+.p-row:hover .p-title { color: var(--accent); }
+.p-when, .p-area { font: 400 var(--tiny)/1.9 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.p-when.live { color: var(--accent); }
+.p-main { display: grid; gap: 0.2rem; min-width: 0; }
+.p-title { font: 600 1.2rem/1.3 var(--f-display); letter-spacing: 0.005em; }
+.p-sum { font-size: 0.97rem; line-height: 1.5; color: var(--muted); }
+.p-arrow { width: 0.75rem; height: 0.75rem; color: var(--accent); align-self: center; }
+
+/* ---------- research topic pages ---------- */
+.topic { gap: 2.75rem; }
+.topic > * { min-width: 0; }
+.t-back { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; font: 500 var(--tiny)/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.t-col { display: flex; flex-direction: column; gap: 1rem; }
+.t-head { gap: 0.9rem; }
+.topic .kicker { font: 500 var(--tiny)/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.topic h1 { font: 600 var(--step-3)/1.12 var(--f-display); }
+.topic h2 { font: 600 var(--step-2)/1.2 var(--f-display); padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.topic h3.sub { font: 600 var(--step-1)/1.3 var(--f-display); margin-top: 0.5rem; }
+.topic ul, .topic ol { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.topic ul { list-style: disc; }
+.topic ol { list-style: decimal; }
+.topic li strong { font-weight: 600; }
+.t-col a { overflow-wrap: anywhere; }
+
+.fig { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.fig.narrow { max-width: 50rem; width: 100%; justify-self: center; }
+.t-row { display: grid; gap: 0.6rem; align-items: stretch; }
+.t-row.one { grid-template-columns: 1fr; }
+.t-row.two { grid-template-columns: 1fr 1fr; }
+.t-row.wide-two { grid-template-columns: 3fr 2fr 2fr; }
+.t-row.mix { grid-template-columns: 3fr 2fr; }
+.t-row.n3 { grid-template-columns: repeat(3, 1fr); }
+.t-row.n5 { grid-template-columns: repeat(5, 1fr); }
+.t-row.n6 { grid-template-columns: repeat(6, 1fr); }
+.t-row.split { grid-template-columns: 2fr 3fr; align-items: center; }
+.t-row.steps { row-gap: 1.1rem; }
+.stack { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+.cell { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.cell img { display: block; width: 100%; max-width: 100%; height: 100%; object-fit: cover; border-radius: 3px; background: var(--surface); }
+.topic figure img { cursor: zoom-in; }
+.t-row.one .cell img { aspect-ratio: 16 / 9; }
+.t-row.two .cell img { aspect-ratio: 4 / 3; }
+.t-row.one .cell img, .t-row.two .cell img { height: auto; flex: none; }
+.t-row.mix .cell img { aspect-ratio: var(--ar, auto); height: 24rem; }
+.t-row.wide-two .cell img { aspect-ratio: var(--ar, auto); height: 20rem; }
+.t-row.one .cell img.diagram { aspect-ratio: var(--ar, auto); height: auto; object-fit: contain; background: var(--fig); padding: 10px; max-width: 46rem; margin: 0 auto; }
+.t-row.one .cell img.strip { aspect-ratio: var(--ar, auto); height: auto; object-fit: contain; background: var(--fig); padding: 10px; }
+.t-row.pairs .cell img { height: auto; }
+.t-row.n3 .cell img, .t-row.n5 .cell img, .t-row.n6 .cell img { height: auto; flex: none; aspect-ratio: var(--ar, auto); object-fit: cover; }
+.t-row.r43 .cell img { aspect-ratio: 4 / 3; }
+.t-row.two .cell img.dg { aspect-ratio: 4 / 3; height: auto; object-fit: contain; background: var(--fig); padding: 16px; }
+.t-row.two.free .cell img { aspect-ratio: var(--ar, auto); height: auto; object-fit: contain; background: var(--fig); padding: 12px; }
+.t-row.split .cell img { aspect-ratio: var(--ar, auto); height: auto; flex: none; object-fit: contain; background: var(--fig); padding: 14px; }
+.t-row.n3.plot .cell img { object-fit: contain; background: var(--fig); padding: 8px; }
+.t-tag { font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.t-tag b { color: var(--fg); font-weight: 600; }
+.t-row.n3 .t-tag, .t-row.n5 .t-tag, .t-row.n6 .t-tag, .t-row.two.free .t-tag { text-align: center; }
+.t-row.n3.steps .t-tag { text-align: left; }
+.fig > figcaption { font-size: var(--small); line-height: 1.5; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 0.75rem; }
+.fig > figcaption b { color: var(--fg); font-weight: 600; }
+
+.tablewrap { overflow-x: auto; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 0.95rem; line-height: 1.45; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font: 500 var(--tiny)/1.4 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom-width: 2px; }
+table.cmp td:first-child, table.cmp td:last-child { font-weight: 600; white-space: nowrap; }
+
+.refs h3 { font: 500 var(--tiny)/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.6rem; }
+.refs ol, .refs ul { font-size: var(--small); line-height: 1.5; gap: 0.45rem; }
+
+
+/* body text of a topic page */
+.t-col > p, .t-col > ul, .t-col > ol { font-size: 1.0625rem; line-height: 1.7; }
+.t-col.refs > ul, .t-col.refs > ol { font-size: var(--small); line-height: 1.5; }
+.t-head { max-width: 62rem; }
+.t-back svg { width: 0.75em; height: 0.75em; flex: none; }
+
+/* a topic page: the text runs as one column. On wide screens the figures stand to its right
+   (the script adds .split and moves them there); figures that do not fit follow the text. */
+.t-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem 3.5rem; align-items: start; }
+.t-body { display: grid; gap: 2.75rem; min-width: 0; }
+.t-body > * { min-width: 0; }
+.t-figs, .t-more { display: none; }
+.t-layout.split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.t-layout.split .t-figs { display: flex; flex-direction: column; min-width: 0; }
+.t-layout.split .t-more:not([hidden]) { display: grid; gap: 1.5rem; grid-column: 1 / -1; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.t-more > p { font: 500 var(--tiny)/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.t-more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; align-items: start; }
+.t-more-list > * { min-width: 0; }
+
+/* figures in the side column are about half as wide as the page, so their rows are re-cut */
+:is(.t-figs, .t-more-list) .fig.narrow { max-width: none; }
+:is(.t-figs, .t-more-list) .t-row.mix .cell img { height: auto; aspect-ratio: 8 / 9; }
+:is(.t-figs, .t-more-list) .t-row.mix .cell:first-child img { aspect-ratio: 4 / 3; }
+:is(.t-figs, .t-more-list) .t-row.wide-two { grid-template-columns: 1fr 1fr; }
+:is(.t-figs, .t-more-list) .t-row.wide-two .cell:first-child { grid-column: 1 / -1; }
+:is(.t-figs, .t-more-list) .t-row.wide-two .cell img { height: auto; aspect-ratio: 5 / 6; }
+:is(.t-figs, .t-more-list) .t-row.wide-two .cell:first-child img { aspect-ratio: 3 / 2; }
+:is(.t-figs, .t-more-list) .t-row.split { grid-template-columns: 1fr; }
+/* opening the site at a page address starts at the top of that page, not just below the header */
+[data-page] { scroll-margin-top: 12rem; }
+/* a diagram that is a full picture: no frame around it, as wide as a photo */
+.t-row.one .cell img.diagram.full { padding: 0; max-width: none; background: none; }
+/* drawings and photo strips run the full width of the figure, like the photos */
+.topic .t-row.one .cell img.diagram, .topic .t-row.one .cell img.strip { padding: 0; max-width: none; }
+/* five photos in the side column: three in the first line, two in the second, both lines full width */
+:is(.t-figs, .t-more-list) .t-row.n5.r43 { grid-template-columns: repeat(6, 1fr); }
+:is(.t-figs, .t-more-list) .t-row.n5.r43 .cell { grid-column: span 2; }
+:is(.t-figs, .t-more-list) .t-row.n5.r43 .cell:nth-child(n+4) { grid-column: span 3; }
+/* four photos in a row */
+.t-row.n4 { grid-template-columns: repeat(4, 1fr); }
+.t-row.n4 .cell img { height: auto; flex: none; aspect-ratio: 1 / 1; object-fit: cover; }
+.t-row.n4 .t-tag { text-align: center; }
+@media (max-width: 640px) { .t-row.n4 { grid-template-columns: repeat(2, 1fr); } }
+/* labels under a row of photos, one item per line: each line sits level across the row,
+   so the same item can be compared from one specimen to the next */
+.t-row.lines { row-gap: 0; }
+.t-row.lines .cell { display: grid; grid-template-rows: subgrid; grid-row: span var(--rows); gap: 0; padding-bottom: 0.6rem; }
+.t-row.lines .cell img { margin-bottom: 0.4rem; align-self: end; }
+.t-row.lines .t-tag { display: grid; grid-template-rows: subgrid; grid-row: span var(--lines); }
+.t-row.lines .t-tag .l { display: block; }
+/* five photos kept at their own proportions */
+.t-row.n5.nat .cell img { aspect-ratio: var(--ar); }
+/* two drawings: side by side in a wide text column, one above the other in the side column and on phones */
+.t-row.stack2 { grid-template-columns: 1fr 1fr; }
+.t-row.stack2 .cell img { height: auto; aspect-ratio: var(--ar); object-fit: contain; }
+:is(.t-figs, .t-more-list) .t-row.stack2 { grid-template-columns: 1fr; }
+@media (max-width: 640px) { .t-row.stack2 { grid-template-columns: 1fr; } }
+:is(.t-figs, .t-more-list) .jrow { flex-direction: column; max-width: none !important; }
+:is(.t-figs, .t-more-list) .jline { display: flex; gap: 0.5rem; align-items: flex-start; width: 100%; max-width: var(--w, 100%); }
+
+/* photo rows of mixed shapes: widths follow each photo's aspect ratio, so one row has one height */
+.jrow { display: flex; gap: 0.5rem; align-items: flex-start; }
+.jline { display: contents; }
+.jcell { flex: calc(var(--ar) * 100) 1 0%; min-width: 0; display: grid; gap: 0.35rem; align-content: start; }
+.jcell img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 3px; background: var(--fig); }
+.jcell img.dg { object-fit: contain; border: 1px solid var(--line); padding: 0.35rem; }
+.jcell .t-tag b { display: block; }
+
+.t-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.t-pager a { display: grid; gap: 0.3rem; font-weight: 500; width: fit-content; }
+.t-pager a.nx { text-align: right; justify-self: end; }
+.t-pager small { font: 500 var(--tiny)/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- enlarged figure ---------- */
+.lb {
+  border: 0; padding: 0; margin: auto;
+  background: transparent; color: var(--on-scrim);
+  max-width: 96vw; max-height: 96vh; overflow: visible;
+}
+.lb::backdrop { background: rgba(12, 17, 23, 0.92); background: var(--scrim); }
+.lb figure { margin: 0; display: grid; gap: 0.7rem; justify-items: center; }
+.lb img {
+  display: block; width: auto; height: auto;
+  max-width: 96vw; max-height: 84vh; object-fit: contain;
+  background: var(--fig); border-radius: 3px; cursor: zoom-out;
+}
+.lb figcaption { font-size: var(--small); line-height: 1.45; text-align: center; max-width: 60rem; padding-inline: 1rem; }
+/* a tall drawing opens at reading size and scrolls */
+.lb.tall { overflow-y: auto; }
+.lb.tall img { max-height: none; max-width: min(94vw, 75rem); }
+.lb-close {
+  position: fixed; top: 0.9rem; right: 0.9rem;
+  font: 500 var(--tiny)/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--on-scrim); background: transparent;
+  border: 1px solid var(--on-scrim); border-radius: 3px;
+  padding: 0.5rem 0.7rem; cursor: pointer;
+}
+
+/* ---------- publications ---------- */
+.counts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 400 var(--small)/1.5 var(--f-mono); color: var(--muted); }
+.counts b { color: var(--fg); font-weight: 500; }
+.pubs { display: grid; }
+.pub {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.pub:first-child { padding-top: 0.2rem; }
+.pub:last-child { border-bottom: 0; }
+.yr { font: 500 var(--small)/1.7 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.cite { display: grid; gap: 0.2rem; min-width: 0; }
+.authors { font-size: var(--small); color: var(--muted); }
+.authors strong { color: var(--fg); font-weight: 600; }
+.ptitle { font-weight: 500; line-height: 1.45; }
+.venue { font-size: var(--small); }
+.venue i { color: var(--fg); }
+.venue .loc { color: var(--muted); font-family: var(--f-mono); font-size: var(--tiny); margin-left: 0.4rem; }
+.doi {
+  font: 400 var(--tiny)/1.6 var(--f-mono);
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- contact ---------- */
+.contact-view { margin-top: 0; }
+.skyline.contact-view img { aspect-ratio: 2400 / 574; }
+@media (max-width: 640px) { .skyline.contact-view img { aspect-ratio: 2.4 / 1; object-position: 30% 50%; } }
+.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+}
+.card h3 { font: 500 var(--tiny)/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+address { font-style: normal; line-height: 1.6; }
+.email-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.email { font: 500 1.02rem/1.4 var(--f-mono); overflow-wrap: anywhere; user-select: all; }
+.copy {
+  font: 500 var(--tiny)/1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+.copy:hover { background: var(--accent-weak); }
+.links { display: grid; gap: 0.4rem; }
+.vid-list { display: grid; gap: 3rem; margin-top: 0.5rem; }
+.vid { display: grid; gap: 0.9rem; max-width: 64rem; }
+.vid h2 { font: 600 var(--step-1)/1.3 var(--f-display); }
+.vid-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+.vid-links a { display: inline-flex; align-items: center; gap: 0.35rem; }
+.vid-pub { display: grid; gap: 0.3rem; justify-items: start; margin-top: 0.4rem; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 4px 4px 0; }
+.vid-pub .eyebrow { margin-bottom: 0.2rem; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+.pub-links a { display: inline-flex; align-items: center; gap: 0.35rem; }
+.links a { display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; }
+
+/* ---------- footer ---------- */
+.site-foot { border-top: 1px solid var(--line); background: var(--surface); }
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2rem;
+  padding-block: 2rem 2.5rem;
+  font-size: var(--small);
+}
+.foot address { color: var(--muted); }
+.foot address strong { color: var(--fg); font-weight: 600; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-content: start; justify-content: flex-end; }
+.foot-nav a { color: var(--muted); }
+.foot-nav a:hover { color: var(--accent); }
+.stamp { grid-column: 1 / -1; font: 400 var(--tiny)/1 var(--f-mono); color: var(--muted); }
+
+/* ---------- medium screens: one column where two would be cramped ---------- */
+@media (max-width: 960px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-grid { gap: 3rem; }
+  .p-row { grid-template-columns: 8.5rem minmax(0, 1fr) 0.8rem; }
+  .p-area { display: none; }
+}
+
+/* ---------- photo rows break into lines of equal height ---------- */
+@media (max-width: 700px) {
+  .jrow { flex-direction: column; max-width: none !important; }
+  .jline { display: flex; gap: 0.5rem; align-items: flex-start; width: 100%; max-width: var(--w, 100%); }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 640px) {
+  :root { --step-3: 1.9rem; --step-2: 1.4rem; }
+  main.wrap { padding-block: 2rem 3.5rem; }
+  .bar { min-height: 3.75rem; }
+  .brand, .nav-list a { font-size: 1.3rem; }
+  .menu-btn { display: inline-flex; }
+  .site-nav {
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .site-nav.open { display: block; }
+  .nav-list { flex-direction: column; gap: 0; padding: 0.5rem clamp(16px, 4vw, 32px) 1rem; }
+  .nav-list a { display: block; padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
+  .nav-list li:last-child a { border-bottom: 0; }
+  .nav-list a[aria-current="page"] { border-bottom-color: var(--line); color: var(--accent); }
+
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .portrait { width: 9rem; order: -1; margin-top: 0; }
+  .interests, .course-cols, .contact-grid { grid-template-columns: 1fr; }
+  .row, .pub { grid-template-columns: 1fr; gap: 0.2rem; }
+  .p-row { grid-template-columns: minmax(0, 1fr) 0.8rem; }
+  .p-when, .p-main { grid-column: 1; }
+  .p-arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .t-col > p, .t-col > ul, .t-col > ol { font-size: 1rem; }
+  .t-row.two, .t-row.wide-two, .t-row.mix, .t-row.n3, .t-row.split { grid-template-columns: 1fr; }
+  .t-row.n5, .t-row.n6 { grid-template-columns: repeat(2, 1fr); }
+  .t-row.mix .cell img, .t-row.wide-two .cell img { height: auto; aspect-ratio: 4 / 3; }
+  table.cmp { min-width: 35rem; }
+  .foot { grid-template-columns: 1fr; }
+  .foot-nav { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<style>
+/* page reset for standalone hosting */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="#about">Jones Joju</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#research" data-nav>Research</a></li>
+        <li><a href="#gallery" data-nav>Gallery</a></li>
+        <li><a href="#publications" data-nav>Publications</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= ABOUT ======================= -->
+<section class="page" id="about" data-page>
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">About me</p>
+      <h1>Jones Joju</h1>
+      <p class="position">Post-Doctoral Fellow<br>Department of Civil Engineering<br>National Taiwan University</p>
+      <p class="office">Office: Room 1102, National Center for Research on Earthquake Engineering (NCREE), Taipei</p>
+    </div>
+    <div class="portrait"><img src="img/photo.jpg" width="900" height="1080" alt="Jones Joju"></div>
+  </div>
+
+  <figure class="skyline"><img src="img/taipei-blue.jpg" width="2400" height="600" alt="The Taipei skyline with Taipei 101 at twilight"></figure>
+
+  <div class="block">
+    <h2 class="section">Research interests</h2>
+    <ul class="interests">
+      <li>Steel-concrete composite structures</li>
+      <li>Steel structures</li>
+      <li>Reinforced and prestressed concrete structures</li>
+      <li>Seismic design</li>
+      <li>Structural retrofit</li>
+      <li>Large-scale experimental testing</li>
+    </ul>
+  </div>
+
+  <div class="about-grid">
+  <div class="block">
+    <h2 class="section">Education</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Ph.D., Civil Engineering</span>
+          <a class="org" href="https://www.ntu.edu.tw/english/" target="_blank" rel="noopener">National Taiwan University, Taipei <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <span class="detail">Dissertation: Design of Composite Beam-Column Joints for New RCS Systems. Advisor: Prof. Yu-Chen Ou</span>
+        </div>
+        <span class="when">2020 – 2024</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">M.S., Structural Engineering</span>
+          <a class="org" href="https://www.iitm.ac.in/" target="_blank" rel="noopener">Indian Institute of Technology Madras, Chennai <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <span class="detail">Thesis: Influence of Panel Zone Design on Performance of Steel Special Moment Frame Buildings. Advisor: Prof. Rupen Goswami</span>
+        </div>
+        <span class="when">2017 – 2019</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">B.Tech., Civil Engineering</span>
+          <a class="org" href="https://nitc.ac.in/" target="_blank" rel="noopener">National Institute of Technology Calicut <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+        <span class="when">2012 – 2016</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Experience</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Post-Doctoral Fellow</span>
+          <span class="org">National Taiwan University, Taipei</span>
+        </div>
+        <span class="when">2024 – Present</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Project Associate</span>
+          <span class="org">Indian Institute of Technology Madras</span>
+        </div>
+        <span class="when">2020</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Graduate Engineer</span>
+          <span class="org">Larsen &amp; Toubro Construction</span>
+        </div>
+        <span class="when">2016</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Awards</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Dean’s Award, National Taiwan University</span>
+          <span class="detail">Outstanding scholastic achievement, graduating class of 2024</span>
+        </div>
+        <span class="when">2024</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Sri-Harsha Memorial Prize, IIT Madras</span>
+          <span class="detail">Best M.S. thesis in Structural Engineering</span>
+        </div>
+        <span class="when">2020</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Professional service</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Journal reviewer</span>
+          <span class="detail">ASCE Journal of Structural Engineering; Engineering Structures; Journal of Building Engineering</span>
+        </div>
+        <span class="when">2025 – Present</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Secretary</span>
+          <span class="detail">Civil Engineering Association, NIT Calicut</span>
+        </div>
+        <span class="when">2015 – 2016</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Placement Representative</span>
+          <span class="detail">Civil Engineering, NIT Calicut</span>
+        </div>
+        <span class="when">2015 – 2016</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Joint Secretary</span>
+          <span class="detail">National Conference on Technological Innovation for Sustainable Infrastructure, NIT Calicut</span>
+        </div>
+        <span class="when">2015</span>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <span class="role">Core Committee</span>
+          <span class="detail">Ragam Cultural Fest and Tathva Technical Fest, NIT Calicut</span>
+        </div>
+        <span class="when">2014 – 2016</span>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ======================= RESEARCH ======================= -->
+<section class="page" id="research" data-page>
+  <div class="page-head">
+    <p class="eyebrow">Research</p>
+    <h1>Research projects</h1>
+    <p class="bio">We work closely with industry to find new solutions to practical problems. Each solution is tested at large scale in the laboratory. The results are then reduced to simple models and design guidelines that practicing engineers can use directly.</p>
+    <p class="bio">Large-scale experimental research is a team game. Every experimental project on this website is the joint work of my advisors, graduate students, laboratory staff and partners in industry.</p>
+    <p class="lede">The work spans steel-concrete composite, steel and concrete structures. Select a project to open its page.</p>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Completed projects</h2>
+    <ul class="pc-grid">
+      <li><a class="pc" href="#new-rcs">
+        <span class="pc-img"><img src="img/cards/new-rcs.jpg" width="900" height="600" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span>2020 – 2026</span><span>Composite</span></span>
+        <span class="pc-title"><span class="nb">High-Strength</span> RC Column and Steel Beam (<span class="nb">New-RCS</span>) Frames for <span class="nb">High-Rise</span> Buildings</span>
+        <span class="pc-sum">Beam-column joints for high-rise frames with high-strength RC columns and steel beams.</span>
+        <span class="pc-go">View research <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a></li>
+      <li><a class="pc" href="#steel-strands">
+        <span class="pc-img"><img src="img/cards/steel-strands.jpg" width="900" height="600" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span>2020 – 2022</span><span>Reinforced concrete</span></span>
+        <span class="pc-title">Unstressed Steel Strands as Longitudinal Reinforcement in RC Columns and <span class="nb">Beam-Column</span> Joints</span>
+        <span class="pc-sum">Prestressing strands used without prestress as the main reinforcement of seismic members.</span>
+        <span class="pc-go">View research <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a></li>
+      <li><a class="pc" href="#steel-moment-frames">
+        <span class="pc-img"><img src="img/cards/steel-moment-frames.jpg" width="900" height="600" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span>2017 – 2019</span><span>Steel</span></span>
+        <span class="pc-title">Seismic Design of <span class="nb">Beam-Column</span> Joints in Steel Special Moment Frame Buildings</span>
+        <span class="pc-sum">Panel zone and column design in steel moment frames designed to Indian codes.</span>
+        <span class="pc-go">View research <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Ongoing projects</h2>
+    <ul class="pc-grid">
+      <li><a class="pc" href="#intermediate-columns">
+        <span class="pc-img"><img src="img/cards/intermediate-columns.jpg" width="900" height="600" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span class="live">2025 – Present</span><span>Reinforced concrete</span></span>
+        <span class="pc-title">Intermediate Seismic Columns with Axial Load Release</span>
+        <span class="pc-sum">Columns that add lateral stiffness to RC moment frames without carrying gravity load.</span>
+        <span class="pc-go">View research <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a></li>
+      <li><a class="pc" href="#rc-jacketing">
+        <span class="pc-img"><img src="img/cards/rc-jacketing.jpg" width="900" height="600" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span class="live">2025 – Present</span><span>Reinforced concrete</span></span>
+        <span class="pc-title">Seismic Retrofit of <span class="nb">Pre-Code</span> RC Columns by Jacketing</span>
+        <span class="pc-sum">Full-scale tests of RC jacketing on the large, heavily loaded columns of older tall buildings.</span>
+        <span class="pc-go">View research <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a></li>
+      <li><a class="pc" href="#tendon-detensioning">
+        <span class="pc-img"><img src="img/cards/tendon-detensioning.jpg" width="900" height="600" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span class="live">2026 – Present</span><span>Prestressed concrete</span></span>
+        <span class="pc-title">Controlled <span class="nb">De-tensioning</span> of Grouted External Prestressing Tendons</span>
+        <span class="pc-sum">A de-tensioning device, and its full-scale verification, for cutting stressed, grouted external tendons safely.</span>
+        <span class="pc-go">View research <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= RESEARCH PAGE: new-rcs ======================= -->
+<section class="page topic" id="new-rcs" data-page data-parent="research">
+<a class="t-back" href="#research"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a>
+<div class="t-layout">
+<div class="t-body">
+<div class="t-col t-head">
+  <h1><span class="nb">High-Strength</span> RC Column and Steel Beam (<span class="nb">New-RCS</span>) Frames for <span class="nb">High-Rise</span> Buildings</h1>
+</div>
+<figure class="fig">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" loading="lazy" src="img/new-rcs/01.jpg" width="1500" height="1000" decoding="async" alt="Steel beams passing through a precast square concrete column at a building under construction" style="--ar:1500 / 1000"></div>
+  </div>
+  <figcaption><b>Figure 1.</b> A New-RCS through-beam joint on site. Steel beams pass through a precast high-strength concrete column. Column bars project above the joint for splicing to the next column. Photo courtesy of Ruentex Engineering and Construction Co., Ltd.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="new-rcs--1">What existed</h2>
+  <p>Composite moment frames with reinforced concrete (RC) columns and steel (S) beams are called RCS systems (Figure 1). The system uses each material where it works best. Columns carry high axial compression, and concrete resists compression more economically than steel. RC columns therefore cost less than steel columns and also give the frame more lateral stiffness. Steel beams have a high strength-to-weight ratio. They span longer than RC beams, weigh less and are quick to erect. An RCS frame is therefore lighter than an RC frame and more economical than a steel frame, and it suits buildings with long spans, such as offices. The system has been used since about 1980, mainly for low-rise commercial buildings in Japan and for perimeter frames of high-rise buildings in the United States.</p>
+  <p>Despite these advantages and more than four decades of use, RCS frames remain far less common than conventional RC or steel frames. There are three main reasons. The design guidelines are not comprehensive. The available beam-column joint details are neither versatile nor realistic enough for actual buildings. And most contractors specialize in either RC or steel construction, so few are equipped to combine both in one frame.</p>
+  <p>For tall buildings in seismic regions, the existing guidelines and joint details leave several gaps:</p>
+  <ul>
+    <li><strong>Normal-strength reinforcement.</strong> The American pre-standard for RCS structures permits concrete strengths up to 100 MPa but limits the yield strength of column reinforcement to 410 MPa. High-strength concrete therefore cannot be used to full advantage. At this yield strength, the required bar area is large, and a compact column suffers from reinforcement congestion. Enlarging the column relieves the congestion but takes up usable floor space.</li>
+    <li><strong>Column bars only at the corners.</strong> Earlier through-beam joint details kept the column bars at the corners, clear of the steel beam. Real columns with 3 to 4% reinforcement also need bars along the faces, and these must pass through the beam flanges.</li>
+    <li><strong>Simple layouts.</strong> The codified joint details cover rectangular columns with concentric beams and rectilinear ties. Buildings often need eccentric beams and circular columns.</li>
+    <li><strong>Low axial load.</strong> The joint strength equations came from tests at low column axial load, well below that in tall buildings.</li>
+  </ul>
+</section>
+
+<section class="t-col">
+  <h2 id="new-rcs--2">What the New-RCS project did</h2>
+  <p>Taiwan's New RC project had already developed design provisions for RC columns with 100 MPa concrete and 690 MPa reinforcement. This made high-rise RC frames practical for residential buildings, where rooms are small and beam spans are short. Commercial buildings need open floor plans, and therefore long spans. RC beams for such spans would be very deep and heavy, and hard to lift in high-rise precast construction. Steel beams cover the same spans with much less weight. The New-RCS project therefore combined New RC columns with steel beams (Figure 2).</p>
+</section>
+
+<figure class="fig" data-at="new-rcs--2" data-pin>
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" class="diagram full" src="img/new-rcs/02.jpg" width="1600" height="658" loading="lazy" decoding="async" alt="Three building images showing the transition from low-rise RCS systems, to high-rise residential New RC systems, to high-rise commercial New-RCS systems, with the material grades of each" style="--ar:1600 / 658"></div>
+  </div>
+  <figcaption><b>Figure 2.</b> From RCS (low-rise commercial, normal-strength materials), to New RC (high-rise residential, high-strength materials), to New-RCS (high-rise commercial, high-strength columns with steel beams). From the author's dissertation.</figcaption>
+</figure>
+
+<section class="t-col">
+  <p id="new-rcs--joints">The project developed through-beam and through-column joints for square and circular columns, with concentric and eccentric beams (Figure 3). Twenty-three large-scale beam-column subassemblies were tested under cyclic loading (Figure 4). The main contributions were:</p>
+  <ul>
+    <li><strong>Realistic column reinforcement.</strong> Column bars pass through holes in the beam flanges. Flange doubler plates make up for the lost flange area (Figure 5a and 5b).</li>
+    <li><strong>Five-spiral reinforcement.</strong> The five spirals continue through the joint. Spirals confine concrete more efficiently than rectilinear ties, so less confinement steel is needed in the joint as well as in the column (Figure 6).</li>
+    <li><strong>High-strength materials.</strong> The tests showed that 690 MPa reinforcement can be used safely, beyond the limits of current guidelines.</li>
+    <li><strong>Bearing strength.</strong> Tests at 10% and 50% column axial load confirmed that a high axial load does not reduce the bearing strength of the joint. An analytical model was developed to explain this.</li>
+    <li><strong>Seismic performance.</strong> The specimens fell into two groups. Some were designed to fail in joint shear or bearing, in order to measure joint strength and verify the design equations. The others were proportioned for beam hinging. These developed plastic hinges in the steel beams as intended, with little damage to the joint and column. Apart from the weld and splice fractures discussed below, they sustained at least 4% drift, the level required of special moment frames. Several through-beam specimens sustained much larger drifts.</li>
+    <li><strong>Through-beam and through-column joints.</strong> Through-column joints are easier to fabricate, but the beam is welded to the joint at the column face. This connection must meet the same stringent detailing requirements as steel moment connections. Some through-column specimens with substandard weld or splice details fractured prematurely. Through-beam joints have no welded connection at the column face, so they avoid this problem and showed larger deformation capacity.</li>
+  </ul>
+</section>
+
+<figure class="fig" data-at="new-rcs--joints">
+  <div class="t-row two pairs">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/13.jpg" width="1421" height="1500" loading="lazy" decoding="async" alt="Buckled steel beam flanges next to a square concrete column with fine cracks" style="--ar:1421 / 1500">
+      <span class="t-tag"><b>(a)</b> Through-beam joint, square column.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/14.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Square column specimen with steel beams on both sides and fine cracks marked on the column" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(b)</b> Eccentric through-beam joint, square column.</span></div>
+  </div>
+  <div class="t-row two pairs">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/15.jpg" width="541" height="582" loading="lazy" decoding="async" alt="Square column joint enclosed by steel cover plates after testing" style="--ar:541 / 582">
+      <span class="t-tag"><b>(c)</b> Through-column joint, square column, with eccentric beams.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/16.jpg" width="1368" height="1500" loading="lazy" decoding="async" alt="Circular column joint with steel bands after testing, with marked cracks and local spalling" style="--ar:1368 / 1500">
+      <span class="t-tag"><b>(d)</b> Through-beam joint, circular column, with an oblique beam.</span></div>
+  </div>
+  <div class="t-row two pairs">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/17.jpg" width="742" height="529" loading="lazy" decoding="async" alt="Circular column with a continuous steel tube at the joint and buckled steel beams" style="--ar:742 / 529">
+      <span class="t-tag"><b>(e)</b> Through-column joint with a through tube, circular column.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/18.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Circular column joint with through diaphragms after testing, with buckled steel beams" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(f)</b> Through-column joint with through diaphragms, circular column.</span></div>
+  </div>
+  <figcaption><b>Figure 3.</b> Test specimens of the six joint types. Photos (c) and (e) are from the journal articles listed below.</figcaption>
+</figure>
+
+<figure class="fig" data-at="new-rcs--joints">
+  <div class="t-row mix">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/11.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Circular column specimen with steel beams on both sides in a reaction-wall test setup, with the test team at the control desk" style="--ar:1500 / 1125">
+      <span class="t-tag"><b>(a)</b> Interior beam-column subassembly in the reaction-wall test setup.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/12.jpg" width="1250" height="1500" loading="lazy" decoding="async" alt="Square column specimen with one steel beam in the MATS testing machine after a test" style="--ar:1250 / 1500">
+      <span class="t-tag"><b>(b)</b> Exterior beam-column subassembly in the MATS facility.</span></div>
+  </div>
+  <figcaption><b>Figure 4.</b> Large-scale cyclic tests at the National Center for Research on Earthquake Engineering (NCREE), Taipei.</figcaption>
+</figure>
+
+<section class="t-col">
+  <p>The specimens were fabricated in the same sequence as the precast columns of the buildings. The steel joint was fabricated first (Figure 5). The reinforcement cage was then assembled around the joint and the column was cast at a precast plant (Figure 6). One difference should be noted. In the buildings, each column is spliced just above the joint. The test specimens had continuous columns, so the column splice was not tested.</p>
+</section>
+
+<figure class="fig">
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/03.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Worker drilling holes in the flange of a steel joint assembly with a magnetic drill" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(a)</b> Drilling holes in the beam flange for the column bars.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/04.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Cross-shaped steel plate with drilled holes welded onto the beam flanges at the joint" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(b)</b> Flange doubler plate with holes for the column bars.</span></div>
+  </div>
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/05.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Inspector using an ultrasonic flaw detector on a welded steel beam" style="--ar:1500 / 1125">
+      <span class="t-tag"><b>(c)</b> Ultrasonic testing of a weld.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/06.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Inspector spraying magnetic particle fluid on the welds of a steel joint assembly" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(d)</b> Magnetic particle testing of the joint welds.</span></div>
+  </div>
+  <figcaption><b>Figure 5.</b> Steel fabrication and weld inspection of the exterior joint specimens.</figcaption>
+</figure>
+
+<figure class="fig">
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/07.jpg" width="1500" height="1087" loading="lazy" decoding="async" alt="Reinforcement cage of an interior joint specimen with five interlocking spirals and steel beams passing through the joint" style="--ar:1500 / 1087">
+      <span class="t-tag"><b>(a)</b> Interior joint specimen before casting. The five-spiral column cage runs through the steel joint.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/08.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Five-spiral reinforcement cage with a steel joint assembly, with three people installing strain gauges" style="--ar:1500 / 1125">
+      <span class="t-tag"><b>(b)</b> Strain gauges are installed on the cage before casting.</span></div>
+  </div>
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/09.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Top view of an exterior joint specimen with the five-spiral column cage passing through the steel joint and one steel beam" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(c)</b> Exterior joint specimen with the cage complete and instrumented.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/10.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Workers pouring concrete from a bucket into the column mould and vibrating it" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(d)</b> Casting the column around the steel joint.</span></div>
+  </div>
+  <figcaption><b>Figure 6.</b> Specimen fabrication at the Ruentex precast plant.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="new-rcs--3">From laboratory to buildings</h2>
+  <p>The New-RCS system was approved by Taiwan's building authority as a new construction technology. The joint details and design procedures developed in this study were used in two high-rise buildings in Taipei. The first is a 27-storey office tower in Nangang, completed in 2024, with precast square columns and through-beam joints (Figure 7). It is the first high-rise RCS building in Taiwan and, to the author's knowledge, the first in the world to combine precast high-strength RC columns with steel beams in a moment frame. The second building uses through-column joints throughout, with circular columns on the perimeter and square columns in the interior (Figure 8). In both buildings, RCS moment frames form the main structural frame, working with a core wall.</p>
+</section>
+
+<figure class="fig">
+  <div class="t-row wide-two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/19.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Upper floors of a building under construction with square concrete columns and steel beams" style="--ar:1500 / 1000">
+      <span class="t-tag"><b>(a)</b> RCS frame during construction.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/20.jpg" width="1000" height="1500" loading="lazy" decoding="async" alt="Square concrete column with steel beam stubs at two floor levels" style="--ar:1000 / 1500">
+      <span class="t-tag"><b>(b)</b> Precast column with through-beam joints.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/21.jpg" width="1250" height="1500" loading="lazy" decoding="async" alt="Completed 27-storey office tower with glass facade" style="--ar:1250 / 1500">
+      <span class="t-tag"><b>(c)</b> The tower near completion.</span></div>
+  </div>
+  <figcaption><b>Figure 7.</b> Building 1: 27-storey New-RCS office tower in Nangang, Taipei, by Ruentex Engineering and Construction. Square columns, through-beam joints. Photos courtesy of Ruentex Engineering and Construction Co., Ltd.</figcaption>
+</figure>
+
+<figure class="fig">
+  <div class="t-row wide-two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/26.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Lower floors of a building under construction with circular concrete columns, steel collars and steel beams" style="--ar:1500 / 1125">
+      <span class="t-tag"><b>(a)</b> Circular columns and steel beams at the lower floors.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/27.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Circular concrete column with steel collars at three floor levels and beams framing in" style="--ar:1125 / 1500">
+      <span class="t-tag"><b>(b)</b> Through-column joints with steel collars.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/28.jpg" width="1372" height="1500" loading="lazy" decoding="async" alt="Tall building under construction with circular columns at the corner" style="--ar:1372 / 1500">
+      <span class="t-tag"><b>(c)</b> The frame at height.</span></div>
+  </div>
+  <figcaption><b>Figure 8.</b> Building 2: high-rise New-RCS building in Taipei, under construction. Circular perimeter columns and square interior columns, all with through-column joints. Photos courtesy of Ruentex Engineering and Construction Co., Ltd.</figcaption>
+</figure>
+
+<section class="t-col">
+  <p>The columns of the Nangang tower were precast at the Ruentex precast plant with the steel joint in place. On site, each column was lifted into position and the steel beams were connected between the column stubs (Figure 9). A video by Ruentex shows the construction of this building, the first of its kind in Taiwan: <a href="https://www.youtube.com/watch?v=Nm77dWqJgLE&amp;t=2s" target="_blank" rel="noopener">youtube.com/watch?v=Nm77dWqJgLE</a>.</p>
+</section>
+
+<figure class="fig">
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/22.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Column reinforcement cage with a steel joint assembly placed in a steel mould in a precast factory" style="--ar:1500 / 1125">
+      <span class="t-tag"><b>(a)</b> Column cage and steel joint placed in the mould at the precast factory.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/23.jpg" width="827" height="619" loading="lazy" decoding="async" alt="Tower crane lifting a precast concrete column with steel beam stubs above columns already in place" style="--ar:827 / 619">
+      <span class="t-tag"><b>(b)</b> A precast column with its joint lifted into position.</span></div>
+  </div>
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/24.jpg" width="1222" height="878" loading="lazy" decoding="async" alt="Steel beam being lowered by crane between the beam stubs of two precast columns" style="--ar:1222 / 878">
+      <span class="t-tag"><b>(c)</b> A steel beam connected between the stubs of two columns.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/new-rcs/25.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Aerial view of a floor under construction with precast columns, steel beams and metal deck" style="--ar:1500 / 1125">
+      <span class="t-tag"><b>(d)</b> A floor in progress, with columns, beams and metal deck.</span></div>
+  </div>
+  <figcaption><b>Figure 9.</b> Precast construction sequence of the Nangang tower. Source: Ruentex Engineering and Construction Co., Ltd.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="new-rcs--4">Material and carbon savings</h2>
+  <p>High-strength materials allow smaller columns with less reinforcement. Five-spiral reinforcement confines concrete more efficiently than rectilinear hoops, and can reduce the transverse steel by about 30 to 40% where confinement governs. Lighter columns make precast construction practical for high-rise buildings, which shortens construction time and reduces site labour. Together, these savings lower the embodied carbon of the structure. Ruentex reports 49% lower carbon emissions per cubic metre than traditional steel-reinforced concrete (SRC) construction.</p>
+</section>
+
+<section class="t-col refs">
+  <h2 id="new-rcs--5">For more information</h2>
+  <h3>Publications from this work</h3>
+  <ol>
+    <li>Joju J. Development of Composite Beam-Column Joints for New RCS Systems. PhD dissertation, National Taiwan University, 2024. <a href="https://doi.org/10.6342/NTU202402560" target="_blank" rel="noopener">doi.org/10.6342/NTU202402560</a></li>
+    <li>Havlásek P, Joju J, Reiterman P, Ou YC. Bearing capacity of spiral-reinforced concrete at the free edge: Experimental and numerical evidence for an additive bearing strength approach. Eng Struct 2026;369:123830. <a href="https://doi.org/10.1016/j.engstruct.2026.123830" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2026.123830</a></li>
+    <li>Joju J, Ou YC, Chang CC. Influence of axial compression on the bearing behavior of high-strength reinforced concrete column and steel beam (New-RCS) joint. Eng Struct 2025;345:121447. <a href="https://doi.org/10.1016/j.engstruct.2025.121447" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2025.121447</a></li>
+    <li>Joju J, Ou YC, Tsai HC, Wang JC. Seismic performance of through-column beam-column joints for composite reinforced concrete-steel (RCS) frames with circular high-strength columns. Eng Struct 2025;342:120884. <a href="https://doi.org/10.1016/j.engstruct.2025.120884" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2025.120884</a></li>
+    <li>Ou YC, Joju J, Wang WL. Composite RCS joint designs for circular high-strength reinforced concrete columns. J Build Eng 2025;104:112233. <a href="https://doi.org/10.1016/j.jobe.2025.112233" target="_blank" rel="noopener">doi.org/10.1016/j.jobe.2025.112233</a></li>
+    <li>Ou YC, Joju J, Lai BC. Seismic behavior of eccentric new RCS joints with through columns. Eng Struct 2024;301:117266. <a href="https://doi.org/10.1016/j.engstruct.2023.117266" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2023.117266</a></li>
+    <li>Ou YC, Joju J, Lai BC, Wang JC. Development and seismic performance evaluation of New high strength reinforced concrete column and steel beam (New-RCS) joint. Eng Struct 2023;288:116186. <a href="https://doi.org/10.1016/j.engstruct.2023.116186" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2023.116186</a></li>
+    <li>Ou YC, Nguyen NVB, Joju J, Wang JC. Seismic behavior of concentric and eccentric New-RCS through-beam joints. J Build Eng 2023;76:107357. <a href="https://doi.org/10.1016/j.jobe.2023.107357" target="_blank" rel="noopener">doi.org/10.1016/j.jobe.2023.107357</a></li>
+    <li>Joju J, Ou YC. Development of High-Strength Reinforced Concrete Column and Steel Beam (New-RCS) Structural System. ICES 2024, LNCE 599, Springer, 2025, pp. 344 to 354. <a href="https://doi.org/10.1007/978-981-96-4698-2_33" target="_blank" rel="noopener">doi.org/10.1007/978-981-96-4698-2_33</a></li>
+    <li>Joju J, Ou YC, Wang WL. Development and seismic behaviour evaluation of RCS joints with circular columns. SEEBUS 2023.</li>
+    <li>Joju J, Ou YC, Lai BC. Analytical and experimental joint force-deformation response evaluation of eccentric New RCS joints. TCI 2023 Conference on Concrete Engineering, Taiwan, December 2023.</li>
+    <li>Development of Composite New RCS System: An Academia-Industry Joint Venture. NTU Beats, Issue 07, July 2024. <a href="https://ntubeats.ntu.edu.tw/enews/007/15.html" target="_blank" rel="noopener">ntubeats.ntu.edu.tw/enews/007/15.html</a></li>
+  </ol>
+  <h3>Related New-RCS project papers</h3>
+  <ol start="13">
+    <li>Ou YC, Nguyen NVB, Lai BC. Seismic shear and flexural performance of new RCS joints with W-FDP, W-FBP, and small hoops. Eng Struct 2023;292:116568.</li>
+    <li>Ou YC, Nguyen NVB, Wang WR. Seismic shear behavior of new high-strength reinforced concrete column and steel beam (New RCS) joints. Eng Struct 2022;265:114497.</li>
+  </ol>
+  <h3>Background and design guidelines</h3>
+  <ol start="15">
+    <li>ASCE Task Committee on Design Criteria for Composite Structures in Steel and Concrete. Guidelines for design of joints between steel beams and reinforced concrete columns. J Struct Eng 1994;120(8):2330 to 2357.</li>
+    <li>Deierlein GG, Noguchi H. Overview of U.S.-Japan research on the seismic design of composite reinforced concrete and steel moment frame structures. J Struct Eng 2004;130(2):361 to 367.</li>
+    <li>Cordova PP, Deierlein GG. Validation of the seismic performance of composite RCS frames: full-scale testing, analytical modeling, and seismic design. Stanford University, 2005.</li>
+    <li>Kathuria D, et al. Design of Composite RCS Special Moment Frames (ASCE pre-standard draft). Stanford University, 2015.</li>
+    <li>AIJ. Recommendations for Design of Mixed Structures Composed of Reinforced Concrete Columns and Steel Beams. Architectural Institute of Japan, 2021.</li>
+    <li>NCREE. Design Guideline for Building of High-Strength Reinforced Concrete Structures (Draft). Taipei, 2019.</li>
+    <li>Kanno R. Strength, deformation, and seismic resistance of joints between steel beams and reinforced concrete columns. PhD dissertation, Cornell University, 1993.</li>
+    <li>Yin SYL, Wu TL, Liu TC, Sheikh SA, Wang R. Interlocking spiral confinement for rectangular columns. Concrete International 2011;33(12):38 to 45.</li>
+    <li>Ruentex Development. 2024 Sustainability Report, pp. 48 to 50.</li>
+  </ol>
+</section>
+</div>
+<div class="t-figs"></div>
+<div class="t-more" hidden>
+  <p>Figures, continued</p>
+  <div class="t-more-list"></div>
+</div>
+</div>
+<nav class="t-pager" aria-label="More research pages"><a href="#research"><small>Back to</small>All research</a><a class="nx" href="#steel-strands"><small>Next</small>Unstressed steel strands</a></nav>
+</section>
+
+<!-- ======================= RESEARCH PAGE: steel-strands ======================= -->
+<section class="page topic" id="steel-strands" data-page data-parent="research">
+<a class="t-back" href="#research"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a>
+<div class="t-layout">
+<div class="t-body">
+<div class="t-col t-head">
+  <h1>Unstressed Steel Strands as Longitudinal Reinforcement in RC Columns and <span class="nb">Beam-Column</span> Joints</h1>
+</div>
+<figure class="fig">
+  <div style="--lines:4;--rows:5" class="t-row lines n5">
+    <div class="cell"><img tabindex="0" role="button" loading="lazy" src="img/steel-strands/01.jpg" width="316" height="905" decoding="async" alt="Column OY1 at 4% drift with many distributed cracks" style="--ar:316 / 905">
+      <span class="t-tag"><b class="l">OY1 (control)</b><span class="l">Deformed bars</span><span class="l">f&prime;<sub>c</sub> = 35 MPa</span><span class="l">Axial load ratio = 0.1</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/02.jpg" width="315" height="905" loading="lazy" decoding="async" alt="Column Y1 at 4% drift" style="--ar:315 / 905">
+      <span class="t-tag"><b class="l">Y1</b><span class="l">Steel strands</span><span class="l">f&prime;<sub>c</sub> = 35 MPa</span><span class="l">Axial load ratio = 0.1</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/03.jpg" width="315" height="905" loading="lazy" decoding="async" alt="Column Y2 at 4% drift" style="--ar:315 / 905">
+      <span class="t-tag"><b class="l">Y2</b><span class="l">Steel strands</span><span class="l">f&prime;<sub>c</sub> = 35 MPa</span><span class="l">Axial load ratio = 0.3</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/04.jpg" width="316" height="905" loading="lazy" decoding="async" alt="Column Y3 at 4% drift" style="--ar:316 / 905">
+      <span class="t-tag"><b class="l">Y3</b><span class="l">Steel strands</span><span class="l">f&prime;<sub>c</sub> = 70 MPa</span><span class="l">Axial load ratio = 0.1</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/05.jpg" width="315" height="905" loading="lazy" decoding="async" alt="Column Y4 at 4% drift" style="--ar:315 / 905">
+      <span class="t-tag"><b class="l">Y4</b><span class="l">Steel strands</span><span class="l">f&prime;<sub>c</sub> = 70 MPa</span><span class="l">Axial load ratio = 0.3</span></span></div>
+  </div>
+  <figcaption><b>Figure 1.</b> Columns at 4% drift. OY1 has Grade 420 deformed bars and Y1 to Y4 have Grade 1860 strands. The columns with strands have fewer but wider cracks than the control column, which is a drawback. From Ou, Joju and Liu (2022).</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-strands--1">What existed</h2>
+  <p>Design codes limit the strength of reinforcing steel. For special moment frames, ACI 318 limits the yield strength of longitudinal reinforcement to 550 MPa (Grade 80). With conventional Grade 420 bars, reinforced concrete members need large amounts of steel, which leads to reinforcement congestion. High-strength deformed bars are one answer, and they have been studied for three decades. However, they are still not readily available in many countries.</p>
+  <p>Seven-wire steel strands, by contrast, are available almost everywhere, because they are the standard material for prestressing. A Grade 1860 strand is about four times as strong as a Grade 420 bar in tension. In Taiwan, it costs about 40% less per unit of strength. Using strands without prestressing, as ordinary reinforcement, could therefore reduce the steel quantity, relieve reinforcement congestion and lower the cost.</p>
+  <p>However, the idea is not suited to every member. Concrete reaches its peak compressive stress at a strain of about 0.002 to 0.003 and crushes soon after. At such strains, the stress in the longitudinal steel is no more than about 400 to 600 MPa, whatever its grade. A Grade 1860 strand yields at a strain of about 0.009, so it is far below its strength when the concrete fails. In a column under high axial compression, the concrete therefore governs the strength, and high-strength steel adds little. The intended use is in columns with axial load below the balanced point, and in beams. Seismic design prefers such columns because they are more ductile. Their flexural strength is controlled by the reinforcement in tension, so the tensile strength of the strands can be used.</p>
+  <p>Before this program, the idea had been examined only in a few beam tests. Three questions were open for seismic design:</p>
+  <ul>
+    <li><strong>Seismic behaviour.</strong> No tests existed on columns or beam-column joints with strands as the longitudinal reinforcement. Their drift capacity, energy dissipation and shear behaviour were unknown.</li>
+    <li><strong>Compression.</strong> Strands were regarded as useful only in tension. Their behaviour in compression inside concrete had not been measured, and no material model covered it.</li>
+    <li><strong>Anchorage.</strong> A strand has a much higher strength than a deformed bar and a weaker bond with concrete. Its development length is therefore too long for anchorage by bond alone, and a mechanical anchorage is needed. Commercial strand anchors lock the strand in tension only, while seismic loading puts it through cycles of tension and compression.</li>
+  </ul>
+</section>
+
+<section class="t-col">
+  <h2 id="steel-strands--2">What the program did</h2>
+  <p>The program tested 16 large-scale specimens under cyclic loading at NCREE: five flexure-dominated columns (Figure 1), six shear-critical columns (Figure 2) and five <span class="nb">beam-column</span> joints (Figure 3). In the joint specimens, strands replaced the beam bars either fully or by half.</p>
+  <figure class="fig" data-lead>
+  <div style="--lines:5;--rows:6" class="t-row lines n6">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/17.jpg" width="275" height="645" loading="lazy" decoding="async" alt="Shear-critical column DR1 near the end of testing" style="--ar:275 / 645">
+      <span class="t-tag"><b class="l">DR1 (control)</b><span class="l">Deformed bars</span><span class="l">Rectilinear ties</span><span class="l">Axial load ratio = 0.1</span><span class="l">Shown at 3% drift</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/18.jpg" width="274" height="645" loading="lazy" decoding="async" alt="Shear-critical column SR1 near the end of testing" style="--ar:274 / 645">
+      <span class="t-tag"><b class="l">SR1</b><span class="l">Strands</span><span class="l">Rectilinear ties</span><span class="l">Axial load ratio = 0.1</span><span class="l">Shown at 3% drift</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/19.jpg" width="273" height="645" loading="lazy" decoding="async" alt="Shear-critical column DY1 near the end of testing" style="--ar:273 / 645">
+      <span class="t-tag"><b class="l">DY1 (control)</b><span class="l">Deformed bars</span><span class="l">Five-spiral</span><span class="l">Axial load ratio = 0.1</span><span class="l">Shown at 6% drift</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/20.jpg" width="274" height="645" loading="lazy" decoding="async" alt="Shear-critical column SY1 near the end of testing" style="--ar:274 / 645">
+      <span class="t-tag"><b class="l">SY1</b><span class="l">Strands</span><span class="l">Five-spiral</span><span class="l">Axial load ratio = 0.1</span><span class="l">Shown at 6% drift</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/21.jpg" width="274" height="645" loading="lazy" decoding="async" alt="Shear-critical column SR3 near the end of testing" style="--ar:274 / 645">
+      <span class="t-tag"><b class="l">SR3</b><span class="l">Strands</span><span class="l">Rectilinear ties</span><span class="l">Axial load ratio = 0.3</span><span class="l">Shown at 0.75% drift</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/22.jpg" width="273" height="645" loading="lazy" decoding="async" alt="Shear-critical column SY3 near the end of testing" style="--ar:273 / 645">
+      <span class="t-tag"><b class="l">SY3</b><span class="l">Strands</span><span class="l">Five-spiral</span><span class="l">Axial load ratio = 0.3</span><span class="l">Shown at 1% drift</span></span></div>
+  </div>
+  <figcaption><b>Figure 2.</b> Shear-critical columns near the end of testing. From Ou, Joju and Hsu (2022).</figcaption>
+</figure>
+  <figure class="fig" data-lead>
+  <div style="--lines:3;--rows:4" class="t-row lines n5 r43 nat">
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/j-ejd.jpg" alt="Exterior joint specimen EJD at 6% drift" width="549" height="368" style="--ar:549 / 368">
+      <span class="t-tag"><b class="l">EJD (control)</b><span class="l">Exterior joint</span><span class="l">Deformed bars</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/j-ejm.jpg" alt="Exterior joint specimen EJM at 6% drift" width="549" height="368" style="--ar:549 / 368">
+      <span class="t-tag"><b class="l">EJM</b><span class="l">Exterior joint</span><span class="l">Half bars, half strands</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/j-ejs.jpg" alt="Exterior joint specimen EJS at 6% drift" width="549" height="369" style="--ar:549 / 369">
+      <span class="t-tag"><b class="l">EJS</b><span class="l">Exterior joint</span><span class="l">Strands only</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/j-ijm.jpg" alt="Interior joint specimen IJM at 6% drift" width="549" height="368" style="--ar:549 / 368">
+      <span class="t-tag"><b class="l">IJM</b><span class="l">Interior joint</span><span class="l">Half bars, half strands</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/j-ijs.jpg" alt="Interior joint specimen IJS at 6% drift" width="549" height="369" style="--ar:549 / 369">
+      <span class="t-tag"><b class="l">IJS</b><span class="l">Interior joint</span><span class="l">Strands only</span></span></div>
+  </div>
+  <figcaption><b>Figure 3.</b> <span class="nb">Beam-column</span> joint specimens at 6% drift. The damage concentrates in the beam plastic hinges next to the column. From Ou, Joju and Hsieh (2023).</figcaption>
+</figure>
+  <p id="steel-strands--f4">Two anchorage details were developed for the strands (Figure 4).</p>
+  <ul>
+    <li><strong>Two-way anchorage at member ends.</strong> Two anchor barrels are welded back to back on opposite sides of a steel bearing plate, and wedges are seated in both barrels. One barrel and its wedges lock the strand against slip in one direction. The opposite set locks it in the other direction. The anchor heads are embedded in the concrete near the member end. They are staggered along the strands so that the bearing plates do not clash in the congested cage, and some neighbouring strands share a larger plate.</li>
+    <li><strong>Hooked anchorage in joints.</strong> The beam strands are bent through 180 degrees inside the joint and returned to the same beam. Anchor bars placed inside the bend help to anchor the hook.</li>
+  </ul>
+  <figure class="fig" data-at="steel-strands--f4">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" class="diagram" src="img/steel-strands/a1.jpg" alt="Two-way anchor heads on the strands inside a column reinforcement cage" width="1200" height="800" style="--ar:1200 / 800">
+      <span class="t-tag"><b>(a)</b> Two-way anchor heads in the cage. Two barrels are welded back to back on each bearing plate, and the heads are staggered along the strands.</span></div>
+  </div>
+  <div class="t-row stack2">
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/hook-a2.jpg" alt="Drawing of beam strands hooked through 180 degrees inside an exterior joint, with labels" width="1278" height="712" style="--ar:1278 / 712">
+      <span class="t-tag"><b>(b)</b> Hooked anchorage of beam strands in an exterior joint.</span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/hook-b2.jpg" alt="Drawing of beam strands hooked inside an interior joint, with labels" width="1322" height="716" style="--ar:1322 / 716">
+      <span class="t-tag"><b>(c)</b> Hooked anchorage of beam strands in an interior joint.</span></div>
+  </div>
+  <figcaption><b>Figure 4.</b> Anchorage details developed for unstressed strands. Photo from specimen fabrication. Drawings from Ou, Joju and Hsieh (2023); the joint transverse reinforcement is left out to show the hooks.</figcaption>
+</figure>
+  <p id="steel-strands--f5">The columns were tested in the MATS facility with both ends fixed and a constant axial load. The joints were tested as exterior and interior <span class="nb">beam-column</span> subassemblies (Figure 5).</p>
+</section>
+
+<figure class="fig" data-at="steel-strands--f5">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" class="diagram" src="img/steel-strands/setup.jpg" width="2000" height="905" loading="lazy" decoding="async" alt="Drawing of the column test setup in the MATS machine and a photo of a column specimen in the machine" style="--ar:2000 / 905">
+      <span class="t-tag"><b>(a)</b> Column tests in the MATS facility, with both ends fixed and a constant axial load. The photo shows column Y2 in the machine.</span></div>
+  </div>
+  <div class="t-row two">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/09.jpg" width="1003" height="780" loading="lazy" decoding="async" alt="Exterior beam-column joint specimen in a reaction-wall setup" style="--ar:1003 / 780">
+      <span class="t-tag"><b>(b)</b> Exterior beam-column joint specimen.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/10.jpg" width="1039" height="761" loading="lazy" decoding="async" alt="Interior beam-column joint specimen in a reaction-wall setup" style="--ar:1039 / 761">
+      <span class="t-tag"><b>(c)</b> Interior beam-column joint specimen.</span></div>
+  </div>
+  <figcaption><b>Figure 5.</b> Test setups at the National Center for Research on Earthquake Engineering (NCREE), Taipei. From the journal articles listed below.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-strands--3">What the tests showed</h2>
+  <ul>
+    <li><strong>Adequate drift capacity.</strong> The flexure-dominated columns with strands reached drift capacities of 4.96 to 5.70%. The joint specimens reached 5.12 to 7.57%. Both are well above the 3.5% required for concrete special moment frames.</li>
+    <li><strong>Much less steel.</strong> In the columns, strands gave a flexural strength similar to that of the control specimen with a longitudinal reinforcement ratio of 0.78%, against 2.15% with deformed bars.</li>
+    <li><strong>Re-centering.</strong> Strands yield at a much higher strain than deformed bars, so the members returned closer to their original position. At 4% drift, the residual drift of the columns with strands was about 1% or less, against about 3% in the control specimen. The price is lower energy dissipation. In the joints it fell by 58% with full replacement and by 28% with half replacement, but still met the minimum required by ACI 374.1.</li>
+    <li id="steel-strands--f6"><strong>Strands in compression.</strong> Deformed bars buckle and then fracture. Strands behaved differently. Once the cover concrete deteriorated, they bulged and unwound in compression. When the load reversed, they straightened and carried tension again (Figure 6).</li>
+    <li><strong>Shear.</strong> The shear-critical columns failed in shear as designed, with yielding of the transverse reinforcement. The one exception was SR3, the column with rectilinear ties under the high axial load ratio of 0.3, which failed early in axial compression. The ACI 318 shear equations were conservative. Five-spiral reinforcement restrained the strands and confined the core better than rectilinear ties (Figure 2).</li>
+    <li><strong>Joints.</strong> All joint specimens formed plastic hinges in the beams (Figure 3). The strands fractured in the hinge region at the end of the tests, which shows that the hooked anchorage developed their full strength. Changes to the seismic design procedure for beams with strands were proposed.</li>
+  </ul>
+</section>
+
+<figure class="fig" data-at="steel-strands--f6">
+  <div style="--lines:3;--rows:4" class="t-row lines n5 r43">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/11.jpg" width="597" height="439" loading="lazy" decoding="async" alt="Plastic hinge zone of column OY1 with buckled and fractured bars" style="--ar:597 / 439">
+      <span class="t-tag"><b class="l">OY1 (control)</b><span class="l">Deformed bars</span><span class="l">Bars buckled, then fractured</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/12.jpg" width="598" height="439" loading="lazy" decoding="async" alt="Plastic hinge zone of column Y1 with unwound strands" style="--ar:598 / 439">
+      <span class="t-tag"><b class="l">Y1</b><span class="l">Strands</span><span class="l">Bulged and unwound, then fractured</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/13.jpg" width="520" height="439" loading="lazy" decoding="async" alt="Plastic hinge zone of column Y2 with unwound strands" style="--ar:520 / 439">
+      <span class="t-tag"><b class="l">Y2</b><span class="l">Strands</span><span class="l">Bulged and unwound, then fractured</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/14.jpg" width="598" height="436" loading="lazy" decoding="async" alt="Plastic hinge zone of column Y3 with unwound strands" style="--ar:598 / 436">
+      <span class="t-tag"><b class="l">Y3</b><span class="l">Strands</span><span class="l">Bulged and unwound, then fractured</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-strands/15.jpg" width="520" height="436" loading="lazy" decoding="async" alt="Plastic hinge zone of column Y4 with unwound strands" style="--ar:520 / 436">
+      <span class="t-tag"><b class="l">Y4</b><span class="l">Strands</span><span class="l">Bulged and unwound, then fractured</span></span></div>
+  </div>
+  <div style="--lines:3;--rows:4" class="t-row lines n4">
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/y1-1.jpg" alt="Plastic hinge zone of column Y1 at +5% drift, first cycle: strands unwound" width="900" height="867" style="--ar:900 / 867">
+      <span class="t-tag"><b class="l">Y1 at +5% drift</b><span class="l">First cycle</span><span class="l">Strands unwound</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/y1-2.jpg" alt="Plastic hinge zone of column Y1 at −5% drift, first cycle: strands straightened" width="900" height="848" style="--ar:900 / 848">
+      <span class="t-tag"><b class="l">Y1 at −5% drift</b><span class="l">First cycle</span><span class="l">Strands straightened</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/y1-3.jpg" alt="Plastic hinge zone of column Y1 at +6% drift, first cycle: strands unwound" width="900" height="857" style="--ar:900 / 857">
+      <span class="t-tag"><b class="l">Y1 at +6% drift</b><span class="l">First cycle</span><span class="l">Strands unwound</span></span></div>
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/steel-strands/y1-4.jpg" alt="Plastic hinge zone of column Y1 at −6% drift, first cycle: strands straightened" width="900" height="854" style="--ar:900 / 854">
+      <span class="t-tag"><b class="l">Y1 at −6% drift</b><span class="l">First cycle</span><span class="l">Strands straightened</span></span></div>
+  </div>
+  <figcaption><b>Figure 6.</b> Strands in compression. Top: plastic hinge zones of the columns at the end of the tests. Bottom: the strands of column Y1 unwind in compression and straighten again when the load reverses. From Ou, Joju and Liu (2022).</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-strands--4">A constitutive model for flexural strength</h2>
+  <p id="steel-strands--f7">Existing stress-strain models for strands, such as the Caltrans model, cover tension only, because prestressing strands never go into compression. Unstressed strands do. The tests supplied the missing information, and a constitutive model was proposed for strands embedded in concrete (Figure 7).</p>
+  <ul>
+    <li><strong>Compression.</strong> The strand carries compressive stress up to a strain of 0.002, which is about the strain at which the cover concrete reaches its peak stress. Beyond that, its compressive stress is taken as zero.</li>
+    <li><strong>Tension.</strong> The strand is elastic up to yield. After yield, Model A follows the measured strain hardening, and Model B assumes a constant stress, as is usual in design. The strand stays effective in tension even after it has unwound in compression.</li>
+  </ul>
+  <p>With Model A, a moment-curvature analysis predicted the measured flexural strengths closely. For the beams of the joint specimens, the mean ratio of measured to predicted strength was 1.01. With either model, the usual ACI 318 calculation with a rectangular stress block gave conservative strengths, with a mean ratio of about 1.15 for the beams. The flexural strength of members with strands can therefore be calculated with the same procedure used for deformed bars. The model holds only where the strands are confined by concrete and transverse reinforcement.</p>
+</section>
+
+<figure class="fig" data-at="steel-strands--f7">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" class="diagram" src="img/steel-strands/28t.jpg" width="1513" height="461" loading="lazy" decoding="async" alt="Three stress-strain plots comparing the measured strand response with Model A, Model B and the Caltrans model" style="--ar:1513 / 461"></div>
+  </div>
+  <figcaption><b>Figure 7.</b> Stress-strain models for seven-wire strands against the measured tensile response. Models A and B include a limited compressive branch. The Caltrans model covers tension only. From Ou, Joju and Liu (2022).</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-strands--5">Where the work stands</h2>
+  <p>To the authors' knowledge, this program was the first extensive large-scale study of unstressed strands as longitudinal reinforcement under seismic loading. It showed that the concept is feasible. Columns and beam-column joints with strands had adequate drift capacity and a promising ability to re-center after large deformations. The two anchorage details performed as intended. The proposed constitutive model predicts flexural strength with an accuracy suitable for design.</p>
+  <p>Strands have not yet been used as the sole longitudinal reinforcement in practice. The tests point to the topics that need further research first:</p>
+  <ul>
+    <li><strong>Crack control and durability.</strong> Members with strands developed fewer but wider cracks than those with deformed bars (Figure 1). This is a lesser concern for columns, which stay in compression under service loads. It matters for beams, which have no axial compression. Their crack widths under service loads and long-term durability need to be studied.</li>
+    <li><strong>Stiffness.</strong> The smaller reinforcement area lowers the flexural stiffness after cracking. Its effect on the drift of a whole frame under lateral load needs to be evaluated.</li>
+    <li><strong>High axial load.</strong> The tests covered axial load ratios up to 0.3. The behaviour of columns under higher axial loads remains to be studied.</li>
+    <li><strong>Economical anchorages and splices.</strong> Strands rely on mechanical anchorages and splices. Simpler and cheaper details would make the idea more practical.</li>
+  </ul>
+  <p>Other groups have since taken up the subject. A 2026 study by Al Hawarneh, Tabsh and Alam, for example, tested beams in flexure and columns in pure axial compression, and proposed design charts for strand-reinforced members. It found axial strengths about 8 to 9% below the code prediction, caused by local buckling of the strands after the cover spalled. This agrees with the behaviour of strands in compression observed here.</p>
+</section>
+
+
+<section class="t-col refs">
+  <h2 id="steel-strands--6">For more information</h2>
+  <h3>Publications from this work</h3>
+  <ol>
+    <li>Ou YC, Joju J, Hsieh MY. Seismic behavior of reinforced concrete beam-column joints with unstressed steel strands fully or partially used for beam longitudinal reinforcement. J Build Eng 2023;67:105932. <a href="https://doi.org/10.1016/j.jobe.2023.105932" target="_blank" rel="noopener">doi.org/10.1016/j.jobe.2023.105932</a></li>
+    <li>Ou YC, Joju J, Liu YC. Cyclic behavior of reinforced concrete columns with unstressed steel strands as longitudinal reinforcement. J Struct Eng 2022;148(9):04022125. <a href="https://doi.org/10.1061/(ASCE)ST.1943-541X.0003426" target="_blank" rel="noopener">doi.org/10.1061/(ASCE)ST.1943-541X.0003426</a></li>
+    <li>Ou YC, Joju J, Hsu WC. Cyclic behavior of shear-critical concrete columns with unstressed steel strands as longitudinal reinforcement. Eng Struct 2022;264:114465. <a href="https://doi.org/10.1016/j.engstruct.2022.114465" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2022.114465</a></li>
+    <li>Joju J, Ou YC, Liu YC, Hsu WC, Hsieh MY. Unstressed steel strands as longitudinal reinforcement in reinforced concrete elements. 8ACEE, 2022. ISBN 978-986-89629-5-8.</li>
+  </ol>
+  <h3>Related work from the same group</h3>
+  <ol start="5">
+    <li>Ou YC, Yin SYL, Liu YQ, Wang JC. Cyclic behavior of a reinforced concrete column with unstressed seven-wire steel strands as longitudinal reinforcement. ACI Special Publication 2020;341:97 to 104.</li>
+    <li>Ou YC, Bui CT, Chen YM. Use of unstressed seven-wire strands as longitudinal reinforcement of concrete beams. ACI Struct J 2022;119(5):285 to 297.</li>
+    <li>Ou YC, Bui CT, Chen YM. Crack width, deflection, and strain limits of concrete beams with unstressed seven-wire steel strands as longitudinal reinforcement. J Chin Inst Eng 2023;46(6):573 to 587. <a href="https://doi.org/10.1080/02533839.2023.2227873" target="_blank" rel="noopener">doi.org/10.1080/02533839.2023.2227873</a></li>
+  </ol>
+  <h3>Background and later studies</h3>
+  <ol start="8">
+    <li>Rautenberg JM, Pujol S, Tavallali H, Lepage A. Reconsidering the use of high-strength reinforcement in concrete columns. Eng Struct 2012;37:135 to 142. <a href="https://doi.org/10.1016/j.engstruct.2011.12.036" target="_blank" rel="noopener">doi.org/10.1016/j.engstruct.2011.12.036</a></li>
+    <li>Baran E, Arsava T. Flexural strength design criteria for concrete beams reinforced with high-strength steel strands. Adv Struct Eng 2012;15(10):1781 to 1792.</li>
+    <li>Al Hawarneh A, Tabsh S, Alam MS. Feasibility of using seven-wire steel strands as conventional reinforcement in structural concrete members. J Build Eng 2026;119:115036. <a href="https://doi.org/10.1016/j.jobe.2025.115036" target="_blank" rel="noopener">doi.org/10.1016/j.jobe.2025.115036</a></li>
+    <li>ACI Committee 318. Building Code for Structural Concrete: Code Requirements and Commentary (ACI CODE-318-25). American Concrete Institute, 2025.</li>
+    <li>ACI Committee 374. Acceptance Criteria for Moment Frames Based on Structural Testing and Commentary (ACI 374.1-05). American Concrete Institute, 2005.</li>
+    <li>Caltrans. Seismic Design Criteria. California Department of Transportation.</li>
+    <li>NIST. Use of High-Strength Reinforcement in Earthquake-Resistant Concrete Structures (NIST GCR 14-917-30). National Institute of Standards and Technology, 2014.</li>
+  </ol>
+</section>
+</div>
+<div class="t-figs"></div>
+<div class="t-more" hidden>
+  <p>Figures, continued</p>
+  <div class="t-more-list"></div>
+</div>
+</div>
+<nav class="t-pager" aria-label="More research pages"><a href="#new-rcs"><small>Previous</small>New-RCS frames</a><a class="nx" href="#steel-moment-frames"><small>Next</small>Steel moment frame joints</a></nav>
+</section>
+
+<!-- ======================= RESEARCH PAGE: steel-moment-frames ======================= -->
+<section class="page topic" id="steel-moment-frames" data-page data-parent="research">
+<a class="t-back" href="#research"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a>
+<div class="t-layout">
+<div class="t-body">
+<div class="t-col t-head">
+  <h1>Seismic Design of <span class="nb">Beam-Column</span> Joints in Steel Special Moment Frame Buildings</h1>
+</div>
+<figure class="fig">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" class="diagram" src="img/steel-moment-frames/01.png" alt="Drawing of an exterior beam-column joint in a steel moment frame, with the column, beam, connection and panel zone labelled" width="1500" height="981" style="--ar:1500 / 981"></div>
+  </div>
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" decoding="async" loading="lazy" class="diagram" src="img/steel-moment-frames/02-row.png" alt="Four sketches of a two-storey frame swaying sideways, each with yielding in a different place" width="1954" height="610" style="--ar:1954 / 610"></div>
+  </div>
+  <figcaption><b>Figure 1.</b> Top: parts of a beam-column joint in a steel moment frame. Bottom: where a frame can yield in an earthquake: (a) in the beams, (b) in the beams with limited panel zone yielding, (c) in the panel zones, (d) in the columns of one storey. Design aims for (a) or (b).</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-moment-frames--1">What existed</h2>
+  <p>A steel special moment frame resists earthquakes by yielding at the beam ends. The other parts are capacity-protected. Columns, panel zones and connections are designed to be stronger than the beams, so that they stay nearly elastic (Figure 1).</p>
+  <p>The panel zone is the part of the column web inside the joint. It carries a large shear force when the beams yield. Tests in the 1970s showed that panel zones yield in a stable and ductile manner, and they were accepted as a second source of energy dissipation. The 1994 Northridge earthquake damaged a large number of welded beam-column moment connections. After that, the weak panel zone was not taken forward as a design idea, because large panel zone distortion can kink the column flanges and overstrain the welds between beam and column. Since then, panel zones have been designed to be balanced, with limited yielding, or strong, with none.</p>
+  <p>One question stayed open. Whether a panel zone ends up weak, balanced or strong depends on the shear demand and the shear capacity used in design. Codes define the two differently, and it was not clear which combination gives which behaviour.</p>
+  <p>In India, the seismic provisions for steel buildings formed Section 12 of IS 800:2007. They differed from the American and European codes in three ways:</p>
+  <ul>
+    <li><strong>Expected yield stress.</strong> The actual yield stress of steel is higher than the specified minimum. A yielding beam therefore delivers more force to the joint than its nominal strength suggests. AISC 341 and Eurocode 8 account for this increase. IS 800 did not.</li>
+    <li><strong>Panel zone shear.</strong> IS 800 gave no explicit expression for the shear demand on the panel zone. The clause referred to the shear in the beam connection, which is far smaller.</li>
+    <li><strong>Column-to-beam strength ratio.</strong> IS 800 required the columns at a joint to be 1.2 times as strong in flexure as the beams. The ratio used nominal strengths. It ignored the expected beam strength and the loss of column strength under axial load.</li>
+  </ul>
+  <p>The effect of these differences on the behaviour of a building had not been evaluated.</p>
+</section>
+
+<section class="t-col">
+  <h2 id="steel-moment-frames--2">What the study did</h2>
+  <p>The study used two office buildings, of 3 and 9 storeys, with steel special moment frames on the perimeter (Figure 2). Their geometry follows the model buildings of the SAC Steel Project. The frames were designed to IS 800:2007 and IS 1893 (Part 1):2016, with 250 MPa steel for the beams and 345 MPa steel for the columns. Nonlinear models were built in Perform-3D, with plastic hinges in the beams, shear springs in the panel zones and fibre hinges in the columns. Each frame was studied by nonlinear static (pushover) analysis and by nonlinear dynamic analysis under 30 recorded ground motions, scaled to the code spectrum.</p>
+  <p>The work had three parts:</p>
+  <ul>
+    <li><strong>Assessment of the Indian code.</strong> The provisions of the Indian, American and European codes were compared. The two buildings were designed to the Indian code for a zone factor Z of 0.4g, close to the highest in the code, and their seismic behaviour was evaluated. They were then redesigned with the three differences corrected.</li>
+    <li><strong>Panel zone design.</strong> Three design approaches, named PZ-I, PZ-II and PZ-III, were applied to both buildings at three hazard levels (Z = 0.2g, 0.4g and 0.6g). This gave 18 frame designs.</li>
+    <li><strong>Column design.</strong> The column-to-beam strength ratio needed to limit column yielding and to avoid doubler plates was evaluated, together with the steel grade of the columns.</li>
+  </ul>
+</section>
+
+<figure class="fig">
+  <div class="t-row split">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/03.png" width="1200" height="1329" loading="lazy" decoding="async" alt="Elevations and floor plans of the 3-storey and 9-storey study buildings" style="--ar:1200 / 1329">
+      <span class="t-tag"><b>(a)</b> Elevation and plan of the 3-storey and 9-storey buildings. Thick lines are the moment frames. Dimensions in metres.</span></div>
+    <div class="stack">
+      <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/04.png" width="1600" height="716" loading="lazy" decoding="async" alt="Two-dimensional model of the 3-storey frame with panel zones, hinges, gravity loads and a leaning column" style="--ar:1600 / 716">
+        <span class="t-tag"><b>(b)</b> Model of the 3-storey frame, with a leaning column for P-delta effects.</span></div>
+      <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/05.png" width="1600" height="705" loading="lazy" decoding="async" alt="Trilinear shear force against distortion curve of a panel zone, with yield, ultimate and collapse points" style="--ar:1600 / 705">
+        <span class="t-tag"><b>(c)</b> Shear force against distortion for the panel zone spring (Krawinkler model), with the limit states used in the study.</span></div>
+    </div>
+  </div>
+  <figcaption><b>Figure 2.</b> Study buildings and numerical model.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-moment-frames--3">What the analyses showed</h2>
+  <ul>
+    <li><strong>The Indian code designs yielded in the wrong places.</strong> Under shaking scaled to Z = 0.4g, the panel zones and column bases yielded, while the beams stayed almost elastic (Figure 3). In the 3-storey frame, the median plastic rotation of the beams was zero and the median panel zone distortion was 1.35 times the yield distortion. In the 9-storey frame, it was 2.7 times.</li>
+    <li><strong>The beams were stronger than the design assumed.</strong> The beam steel has a specified yield stress of 250 MPa and an expected yield stress of 375 MPa. The panel zones and columns had been sized for the nominal beam strength, so they yielded before the beams.</li>
+    <li><strong>The redesigned frames behaved as intended.</strong> Once the expected beam strength and the axial load in the columns were considered, the beams became the main source of energy dissipation. The median panel zone distortion fell to 0.88 and 1.2 times yield in the 3-storey and 9-storey frames, respectively. The beams used less than half of their plastic rotation capacity.</li>
+  </ul>
+</section>
+
+<figure class="fig narrow">
+  <div class="t-row two free">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/06.png" width="1000" height="539" loading="lazy" decoding="async" alt="3-storey frame designed to the Indian code: yielding marked at the panel zones and column bases" style="--ar:1000 / 539">
+      <span class="t-tag"><b>3-storey frame, Indian code</b></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/07.png" width="1000" height="539" loading="lazy" decoding="async" alt="Redesigned 3-storey frame: yielding marked at all beam ends and at the column bases" style="--ar:1000 / 539">
+      <span class="t-tag"><b>3-storey frame, redesigned</b></span></div>
+  </div>
+  <div class="t-row two free">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/08.png" width="1000" height="1172" loading="lazy" decoding="async" alt="9-storey frame designed to the Indian code: yielding marked at almost all panel zones and at few beam ends" style="--ar:1000 / 1172">
+      <span class="t-tag"><b>9-storey frame, Indian code</b></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/09.png" width="1000" height="1172" loading="lazy" decoding="async" alt="Redesigned 9-storey frame: yielding marked at the beam ends on all floors and at some interior panel zones" style="--ar:1000 / 1172">
+      <span class="t-tag"><b>9-storey frame, redesigned</b></span></div>
+  </div>
+  <figcaption><b>Figure 3.</b> Components that yielded in at least half of the 30 ground motions, scaled to Z = 0.4g. Squares are panel zones. Circles are plastic hinges in beams and columns. The Indian code designs yield mainly in the panel zones and column bases. The redesigned frames yield in the beams.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-moment-frames--4">Choosing a panel zone design approach</h2>
+  <p>The three approaches differ only in the shear demand and the shear capacity used to size the panel zone. Where the column web is too thin, doubler plates are welded to it.</p>
+  <div class="tablewrap">
+  <table class="cmp">
+    <thead><tr><th>Approach</th><th>Shear demand</th><th>Shear capacity</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>PZ-I</td><td>From the beam moments at the column face, less the column shear</td><td>Yield strength plus the post-yield strength from the column flanges, as in AISC 360</td><td>Weak</td></tr>
+      <tr><td>PZ-II</td><td>Same as PZ-I</td><td>Shear yield strength only</td><td>Balanced</td></tr>
+      <tr><td>PZ-III</td><td>From the beam moments at the column face, with no deduction</td><td>Shear yield strength only</td><td>Strong</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><strong>PZ-I led to weak panel zones.</strong> In the 9-storey frames, the median distortion was about three and four times yield at Z = 0.4g and 0.6g (Figure 4). The beams yielded little, so the panel zones dissipated most of the energy.</li>
+    <li><strong>PZ-II led to balanced panel zones.</strong> The distortion stayed within about twice yield, even at Z = 0.6g, and the beams yielded as intended. This approach was recommended.</li>
+    <li><strong>PZ-III kept the panel zones elastic.</strong> The cost was thicker doubler plates and a higher demand on the beams. In the 3-storey frame at Z = 0.4g, the interior doubler plates were up to 34 mm thick with PZ-II and 50 mm with PZ-III.</li>
+    <li><strong>Stronger columns reduce the need for doubler plates.</strong> A column-to-beam strength ratio above 1.5, based on the expected beam strength and the reduced column strength, kept column yielding low up to Z = 0.6g. With PZ-II, a ratio of about 2.5 at preliminary sizing avoided doubler plates or kept them thin. Columns of 345 MPa steel were the preferred choice.</li>
+  </ul>
+</section>
+
+<figure class="fig">
+  <div class="t-row n3 plot">
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/10.png" width="761" height="902" loading="lazy" decoding="async" alt="9-storey frames designed for Z = 0.2g: median panel zone distortion near 2 times yield with PZ-I, near yield with PZ-II and below yield with PZ-III" style="--ar:761 / 902"></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/11.png" width="761" height="902" loading="lazy" decoding="async" alt="9-storey frames designed for Z = 0.4g: median between 3 and 4 times yield with PZ-I, near 1.5 with PZ-II and below yield with PZ-III" style="--ar:761 / 902"></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/steel-moment-frames/12.png" width="761" height="902" loading="lazy" decoding="async" alt="9-storey frames designed for Z = 0.6g: median above 4 times yield with PZ-I, below 2 with PZ-II and below yield with PZ-III" style="--ar:761 / 902"></div>
+  </div>
+  <figcaption><b>Figure 4.</b> Peak panel zone distortion in the 9-storey frames, as a multiple of the yield distortion, for the three design approaches and three hazard levels. Each box spans the median to the 84th percentile over 30 ground motions. Each line spans the minimum to the maximum. A value of 8 is the collapse limit used for the panel zones. The 3-storey frames showed the same trend.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="steel-moment-frames--5">Where the work stands</h2>
+  <p>The study showed that the seismic provisions of IS 800:2007 needed three changes. Columns and panel zones should be designed for the expected yield stress of the beams. The column-to-beam strength ratio should allow for the axial load in the column. The panel zone should have explicit expressions for its shear demand and capacity, with the capacity limited to the shear yield strength.</p>
+  <p>All three are now part of IS 18168, the standard for the earthquake resistant design and detailing of steel buildings published by the Bureau of Indian Standards in 2023. Clause 8.2 covers the column-to-beam strength ratio and Clause 8.3 covers the panel zone. The findings of this study contributed to these provisions, and the author assisted with an early draft of the standard.</p>
+</section>
+
+<section class="t-col refs">
+  <h2 id="steel-moment-frames--6">For more information</h2>
+  <h3>Publications from this work</h3>
+  <ol>
+    <li>Joju J, Goswami R. Simplified design approaches for panel zones in steel special moment frame buildings. Proc Inst Civ Eng Struct Build 2023;176(9):677 to 693. <a href="https://doi.org/10.1680/jstbu.21.00034" target="_blank" rel="noopener">doi.org/10.1680/jstbu.21.00034</a></li>
+    <li>Joju J, Goswami R. Behaviour of steel special moment resisting frame buildings designed using current Indian code. J Struct Eng (Madras) 2020;47(1):36 to 54.</li>
+    <li>Joju J. Influence of Panel Zone Design on Performance of Steel Special Moment Frame Buildings. M.S. thesis, Indian Institute of Technology Madras, 2019.</li>
+  </ol>
+  <h3>Design standards</h3>
+  <ol start="4">
+    <li>IS 18168:2023. Earthquake Resistant Design and Detailing of Steel Buildings: Code of Practice. Bureau of Indian Standards, New Delhi.</li>
+    <li>IS 800:2007. General Construction in Steel: Code of Practice (third revision). Bureau of Indian Standards, New Delhi.</li>
+    <li>IS 1893 (Part 1):2016. Criteria for Earthquake Resistant Design of Structures, Part 1: General Provisions and Buildings (sixth revision). Bureau of Indian Standards, New Delhi.</li>
+    <li>ANSI/AISC 341-16. Seismic Provisions for Structural Steel Buildings. American Institute of Steel Construction, Chicago, 2016.</li>
+    <li>ANSI/AISC 360-16. Specification for Structural Steel Buildings. American Institute of Steel Construction, Chicago, 2016.</li>
+    <li>EN 1998-1:2004. Eurocode 8: Design of Structures for Earthquake Resistance, Part 1: General Rules, Seismic Actions and Rules for Buildings. European Committee for Standardization, Brussels.</li>
+  </ol>
+  <h3>Background</h3>
+  <ol start="10">
+    <li>Krawinkler H. Shear in beam-column joints in seismic design of steel frames. Eng J AISC 1978;15(3):82 to 91.</li>
+    <li>Popov EP. Panel zone flexibility in seismic moment joints. J Constr Steel Res 1987;8:91 to 118.</li>
+    <li>Castro JM, D&aacute;vila-Arbona FJ, Elghazouli AY. Seismic design approaches for panel zones in steel moment frames. J Earthq Eng 2008;12(S1):34 to 51.</li>
+    <li>FEMA. State of the Art Report on Systems Performance of Steel Moment Frames Subject to Earthquake Ground Shaking (FEMA-355C). Federal Emergency Management Agency, Washington DC, 2000.</li>
+    <li>FEMA. State of the Art Report on Past Performance of Steel Moment-Frame Buildings in Earthquakes (FEMA-355E). Federal Emergency Management Agency, Washington DC, 2000.</li>
+    <li>PEER/ATC. Modeling and Acceptance Criteria for Seismic Design and Analysis of Tall Buildings (PEER/ATC-72-1). Applied Technology Council, Redwood City, 2010.</li>
+  </ol>
+</section>
+</div>
+<div class="t-figs"></div>
+<div class="t-more" hidden>
+  <p>Figures, continued</p>
+  <div class="t-more-list"></div>
+</div>
+</div>
+<nav class="t-pager" aria-label="More research pages"><a href="#steel-strands"><small>Previous</small>Unstressed steel strands</a><a class="nx" href="#intermediate-columns"><small>Next</small>Intermediate seismic columns</a></nav>
+</section>
+
+<!-- ======================= RESEARCH PAGE: intermediate-columns ======================= -->
+<section class="page topic" id="intermediate-columns" data-page data-parent="research">
+<a class="t-back" href="#research"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a>
+<div class="t-layout">
+<div class="t-body">
+<div class="t-col t-head">
+  <h1>Intermediate Seismic Columns with Axial Load Release</h1>
+</div>
+<figure class="fig">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" loading="lazy" class="strip" src="img/intermediate-columns/01.jpg" width="1600" height="824" decoding="async" alt="Structural model and floor plan of a 22-storey RC building with intermediate seismic columns highlighted, the column section, and a plot of interstorey drift ratio with and without these columns" style="--ar:1600 / 824"></div>
+  </div>
+  <figcaption><b>Figure 1.</b> A 22-storey RC building in Taiwan with intermediate seismic columns (red) from the 4th to the 16th storey. With them, the largest interstorey drift ratio falls from 0.425% to 0.395%, below the 0.4% limit set for the project. Source: Chien Kuo Construction Co., Ltd.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="intermediate-columns--1">What exists</h2>
+  <p>RC moment frame buildings must be stiff enough to keep the storey drift within the code limit, and this requirement often controls their design. One remedy used in Taiwan is the intermediate seismic column. It is an extra column placed inside a bay. In each storey where it is used, it runs from the beam below to the beam above. It is usually provided over several storeys, chosen so that the maximum interstorey drift of the building falls below the drift limit (Figure 1).</p>
+  <p>The column is called seismic because it is allowed to yield. Regular columns are made stronger than the beams, so that the beams yield first. The intermediate column is expected to form plastic hinges at its top and bottom in a strong earthquake.</p>
+  <p>The difficulty is gravity load. The column is built into the floors like any other column, so it takes a share of their weight. This causes problems at three stages:</p>
+  <ul>
+    <li><strong>In design.</strong> The columns cover only part of the building height, so the load they gather must be handed back to the regular columns by the beam under the lowest one. That beam becomes a transfer beam.</li>
+    <li><strong>During an earthquake.</strong> Compression makes a plastic hinge less ductile, so the column ends can deform less.</li>
+    <li><strong>After an earthquake.</strong> A damaged column still holds up the floors above. They have to be propped before it can be repaired or replaced.</li>
+  </ul>
+</section>
+
+<section class="t-col">
+  <h2 id="intermediate-columns--2">The idea</h2>
+  <p>The research looks for ways to keep gravity load out of the intermediate column without losing the stiffness it adds to the frame. With less axial load, the plastic hinges stay ductile, the beam below is relieved, and a damaged column is easier to repair or replace. To the authors' knowledge, no earlier study had examined such a column.</p>
+  <p>Two ideas are being studied. Both interrupt the column at mid-height, because the bending moment under lateral load is smallest there. They differ in how much load they release and in what they cost.</p>
+<h3 class="sub">Idea 1: release the full axial load with a sliding link beam</h3>
+  <p>The column is made in two segments, one above the other, with a gap between them at mid-height. A short steel beam, the link beam, is their only connection. Its lower half is fixed in the bottom segment. Its upper half is free to slide in the top segment, and a space, the release gap, is left beyond its end (Figure 2, steps 1 to 3). As the floors above move down under load, the top segment slides along the link beam, so almost no axial load builds up in the column. Under lateral load, the shear crosses the gap through the link beam, so the column still stiffens the frame.</p>
+  <p>This option releases the full axial load. Its cost is the steel link beam and the detailing that goes with it. It is the idea tested so far.</p>
+</section>
+
+<figure class="fig">
+  <div class="t-row n3 steps">
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/04.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Steel link beam with brown PTFE film on its upper part, a light-gauge steel section at its upper end, and bare steel on its lower part" style="--ar:960 / 720">
+      <span class="t-tag"><b>1.</b> The steel link beam. PTFE film covers the half that slides.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Close view of the light-gauge steel section fitted over the upper end of the link beam" style="--ar:960 / 720">
+      <span class="t-tag"><b>2.</b> The light-gauge steel section caps the sliding end. The space inside it is the release gap.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Two reinforcement cages lying in line with the link beam inside them, and headed bars ending near mid-length" style="--ar:960 / 720">
+      <span class="t-tag"><b>3.</b> The link beam sits inside the two reinforcement cages. The headed bars stop at mid-length, so no bar crosses the gap.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Reinforcement cage lying in timber formwork, with a white foam block across it at mid-length" style="--ar:960 / 720">
+      <span class="t-tag"><b>4.</b> The cage lies on its side in the formwork. A foam board at mid-length forms the gap.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Timber formwork of the column and of the footings at its two ends, with the reinforcement in place" style="--ar:960 / 720">
+      <span class="t-tag"><b>5.</b> Formwork of the column and the two footings, ready for casting.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="The column and the two footings filled with fresh concrete" style="--ar:960 / 720">
+      <span class="t-tag"><b>6.</b> Concrete cast.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Concrete column lying between its two footings after the formwork was removed, with a thin gap at mid-length" style="--ar:960 / 720">
+      <span class="t-tag"><b>7.</b> Formwork removed. Nothing but the link beam connects the two segments.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Steel plate bolted to the side of the column across the gap" style="--ar:960 / 720">
+      <span class="t-tag"><b>8.</b> Temporary steel plates are bolted over the gap, so that the column can be lifted and moved in one piece.</span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/12.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Column standing in the testing machine, painted white, with a steel plate still bolted across the gap" style="--ar:960 / 720">
+      <span class="t-tag"><b>9.</b> The column in the testing machine. The plates stay on until it is fixed in place.</span></div>
+  </div>
+  <figcaption><b>Figure 2.</b> Idea 1. How the test column with the sliding link beam was built, in nine steps.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h3 class="sub">Idea 2: release the dead load by staged construction</h3>
+  <p>The column is cast in two parts, and a splice pocket is left open at mid-height. The floors above are then built, so their self-weight goes to the regular columns (Figure 3). The pocket is finally filled with high-strength non-shrink grout, which makes the column continuous (Figure 4).</p>
+  <p>This is the more economical option. It uses only conventional RC construction and changes only the construction sequence. Its limit is that, unlike Idea 1, it releases only the dead load, that is, the self-weight of the structure. Once the splice is grouted, the column still carries live load and other loads.</p>
+  <p>The idea will be studied in two variants: a standard column, and an unbonded column whose bars are debonded over a short length at the column ends to spread the steel strain and limit concrete damage.</p>
+</section>
+
+<figure class="fig">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" class="strip" src="img/intermediate-columns/02.png" width="1800" height="725" loading="lazy" decoding="async" alt="Two four-storey frames with arrows showing the dead load path. With conventional intermediate columns the load flows through them. With the proposed columns it flows only through the regular columns. A third drawing shows the proposed column with a splice joint at mid-height" style="--ar:1800 / 725"></div>
+  </div>
+  <figcaption><b>Figure 3.</b> Idea 2. Path of the dead load in a moment frame with conventional intermediate seismic columns, and in a frame with columns that release it.</figcaption>
+</figure>
+
+<figure class="fig">
+  <div class="t-row one">
+    <div class="cell"><img tabindex="0" role="button" class="strip" src="img/intermediate-columns/03.png" width="1800" height="1565" loading="lazy" decoding="async" alt="Ten drawings of the construction sequence: the bottom part of the column is cast, the splice joint is filled with sand, the top part and the floor above are cast, the sand is washed out, the upper floors are built, and the splice joint is finally grouted" style="--ar:1800 / 1565"></div>
+  </div>
+  <figcaption><b>Figure 4.</b> Idea 2. Staged construction: the splice joint is grouted only after the floors above have been built.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="intermediate-columns--3">Where the work stands</h2>
+  <p>Idea 1 has been tested at full scale. A column with the link beam and a conventional column of the same size were built and loaded cyclically at NCREE, in its Multi-Axial Testing System (MATS). Chien Kuo Construction Co., Ltd. funded the specimens. Figure 2 shows how the column with the link beam was made, and Figure 5 shows it during the test. The tests showed that the axial load can be released, and that the release hardly changes how the column responds to lateral loading. A journal manuscript on the design and the tests is under review, and a follow-up test with larger gaps is planned.</p>
+</section>
+
+<figure class="fig">
+  <div class="t-row n5">
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/13.jpg" width="680" height="1102" loading="lazy" decoding="async" alt="Column with a gap at mid-height between its top and bottom footings in the test machine, before loading" style="--ar:680 / 1102">
+      <span class="t-tag"><b>Start</b></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/14.jpg" width="680" height="1102" loading="lazy" decoding="async" alt="The same column after 10 mm of axial shortening, with a narrower gap at mid-height" style="--ar:680 / 1102">
+      <span class="t-tag"><b>10 mm axial shortening</b></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/15.jpg" width="680" height="1102" loading="lazy" decoding="async" alt="The column at 1% drift, with cracks marked near its two ends" style="--ar:680 / 1102">
+      <span class="t-tag"><b>1% drift</b></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/16.jpg" width="680" height="1102" loading="lazy" decoding="async" alt="The column at 2% drift, with more cracks marked along its height" style="--ar:680 / 1102">
+      <span class="t-tag"><b>2% drift</b></span></div>
+    <div class="cell"><img tabindex="0" role="button" src="img/intermediate-columns/17.jpg" width="680" height="1102" loading="lazy" decoding="async" alt="The column at 4% drift, with concrete spalled at its top and bottom ends" style="--ar:680 / 1102">
+      <span class="t-tag"><b>4% drift</b></span></div>
+  </div>
+  <figcaption><b>Figure 5.</b> Idea 1 under test. The column with the sliding link beam at the start, after 10 mm of axial shortening, and at 1%, 2% and 4% drift.</figcaption>
+</figure>
+
+<section class="t-col">
+  <p>Idea 2 is at the design stage. The National Science and Technology Council (NSTC) of Taiwan funds it as a three-year project, from 2026 to 2029:</p>
+  <ul>
+    <li><strong>Year 1: grout and splice.</strong> A high-strength non-shrink grout will be developed. Twelve direct tension tests will then establish the splice length, with bar diameter, splice length, cover and concrete strength as variables.</li>
+    <li><strong>Year 2: full-scale columns.</strong> Seven columns will be tested under cyclic loading in MATS: two conventional columns, three standard columns and two unbonded columns. The variables are the shear span-to-depth ratio, the axial load ratio and the bond condition.</li>
+    <li><strong>Year 3: frame test and design guidelines.</strong> A single-bay, two-storey RC frame with an intermediate seismic column will be tested against the reaction wall at NCREE. Nonlinear models calibrated with the tests will be used to study whole buildings and to prepare preliminary design guidelines.</li>
+  </ul>
+</section>
+
+<section class="t-col refs">
+  <h2 id="intermediate-columns--4">For more information</h2>
+  <h3>Outputs so far</h3>
+  <ol>
+    <li>Joju J, Ou YC, Chen YS, Yen SI, Tang DS. Intermediate seismic columns with axial load release: design and full-scale cyclic tests. Manuscript under review, 2026.</li>
+  </ol>
+  <h3>Partners and support</h3>
+  <ul>
+    <li>Chien Kuo Construction Co., Ltd., Taipei</li>
+    <li>National Center for Research on Earthquake Engineering (NCREE), Taipei</li>
+    <li>National Science and Technology Council (NSTC), Taiwan</li>
+  </ul>
+</section>
+</div>
+<div class="t-figs"></div>
+<div class="t-more" hidden>
+  <p>Figures, continued</p>
+  <div class="t-more-list"></div>
+</div>
+</div>
+<nav class="t-pager" aria-label="More research pages"><a href="#steel-moment-frames"><small>Previous</small>Steel moment frame joints</a><a class="nx" href="#rc-jacketing"><small>Next</small>RC jacketing retrofit</a></nav>
+</section>
+
+<!-- ======================= RESEARCH PAGE: rc-jacketing ======================= -->
+<section class="page topic" id="rc-jacketing" data-page data-parent="research">
+<a class="t-back" href="#research"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a>
+<div class="t-layout">
+<div class="t-body">
+<div class="t-col t-head">
+  <h1>Seismic Retrofit of <span class="nb">Pre-Code</span> RC Columns by Jacketing</h1>
+</div>
+<figure class="fig" data-lead>
+  <div class="jrow"><div class="jline"><div class="jcell" style="--ar:1.4992"><img tabindex="0" role="button" decoding="async" loading="lazy" src="img/rc-jacketing/collapse-night.jpg" width="940" height="627" alt="A high-rise residential building lying on its side at night, with cranes and rescue teams working in front of it" style="--ar:940 / 627"><span class="t-tag">Collapsed building</span></div></div></div>
+  <div class="jrow"><div class="jline"><div class="jcell" style="--ar:1.1955"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/plan-axial.jpg" src="img/rc-jacketing/plan-axial.sm.jpg" width="960" height="803" alt="Second-floor structural plan with the tributary areas of two columns hatched and hand calculations of the column axial load, giving axial load ratios of 0.60 and 0.59" style="--ar:960 / 803"><span class="t-tag">Axial load ratio of about 0.6 in the lower-storey columns</span></div></div></div>
+  <figcaption><b>Figure 1.</b> A 17-storey RC building in Tainan that collapsed in the 2016 Meinong earthquake, and an estimate of the axial load in two of its lower-storey columns by tributary area, marked on the second-floor structural plan. The 800 mm square columns carry about 0.6<i>f</i>′<sub>c</sub><i>A</i><sub>g</sub> under factored gravity load.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="rc-jacketing--1">What existed</h2>
+  <p>In older mid- to high-rise RC buildings in Taiwan, the lower-storey columns combine high axial load ratios, low shear span-to-depth ratios and non-ductile transverse reinforcement. They are prone to brittle shear and axial failure, which can lead to collapse (Figure 1). Failures of this type occurred in the 2016 Meinong and 2024 Hualien earthquakes, and many buildings of the same kind remain in use.</p>
+  <p>RC jacketing enlarges the section and adds longitudinal and transverse reinforcement, so both strength and ductility improve. Design treats the jacketed column as monolithic and applies monolithicity factors to account for slip at the interface between the old and the new concrete.</p>
+  <h3 class="sub">Why this study was needed</h3>
+  <p>The experimental tests on RC-jacketed columns reported in the literature were designed primarily to represent the columns of low-rise buildings. Such columns support only a few storeys, so their sections are small and their axial load ratios are low. The original sections of those specimens were no deeper than 500 mm, with #3 to #6 longitudinal bars and reinforcement ratios of at most about 2%. The specimens were also slender, with shear span-to-depth ratios above 3. Axial load ratios were mostly low, and reached 0.5 only in a few early tests. The monolithicity factors used in design were derived from this body of tests.</p>
+  <p>The lower-storey columns of mid- to high-rise buildings fall outside this range in every respect.</p>
+  <div class="tablewrap">
+  <table class="cmp three">
+    <thead><tr><th>Original column</th><th>Earlier tests</th><th>Lower-storey columns in Taiwan</th></tr></thead>
+    <tbody>
+      <tr><td>Section depth</td><td>200 to 500 mm</td><td>600 to 1200 mm</td></tr>
+      <tr><td>Shear span-to-depth ratio</td><td>3.2 to 11.7</td><td>1.06 to 3.48</td></tr>
+      <tr><td>Longitudinal reinforcement ratio</td><td>0.81 to 2.05%</td><td>2.1 to 4.0%</td></tr>
+      <tr><td>Axial load ratio</td><td>0.5 only in isolated early tests</td><td>Up to about 0.6</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Monolithic reference specimens are also rare in the literature. None exist for large, squat columns under high axial load, where the demand on the interface is highest. The applicability of the current factors to these columns had not been verified.</p>
+</section>
+
+<section class="t-col">
+  <h2 id="rc-jacketing--2">What the study did</h2>
+  <p>Seven full-scale columns were tested at NCREE under cyclic lateral loading in double curvature, with a constant axial load of 0.5<i>f</i>′<sub>c</sub><i>A</i><sub>g</sub> on the original section (Figure 2). Original 600 mm square sections were enlarged to 900 mm square with a 150 mm jacket. Clear heights of 1.8 m and 2.5 m gave shear span-to-depth ratios of 1.67 and 2.32 for the original section, for shear-governed and flexure-governed response respectively.</p>
+  <p>Each series comprised the original column, a jacketed column with interface dowels, and a monolithic column of the jacketed section as the reference. The shear-governed series also included a jacketed column without dowels.</p>
+</section>
+
+<figure class="fig">
+  <div class="jrow"><div class="jline"><div class="jcell" style="--ar:0.5625"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/fab-1-cover-removal.jpg" src="img/rc-jacketing/fab-1-cover-removal.sm.jpg" width="540" height="960" alt="Worker chipping the cover concrete off a column with a demolition hammer" style="--ar:540 / 960"><span class="t-tag">Cover concrete removed and the surface roughened</span></div><div class="jcell" style="--ar:0.5625"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/fab-2-dowel-holes.jpg" src="img/rc-jacketing/fab-2-dowel-holes.sm.jpg" width="540" height="960" alt="Rotary hammer drilling into the roughened face of a column" style="--ar:540 / 960"><span class="t-tag">Drilling holes for the dowels</span></div><div class="jcell" style="--ar:0.5625"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/fab-3-footing-holes.jpg" src="img/rc-jacketing/fab-3-footing-holes.sm.jpg" width="540" height="960" alt="Core drill rig standing on the footing next to the roughened column" style="--ar:540 / 960"><span class="t-tag">Drilling holes in the footing for the corner bars</span></div><div class="jcell" style="--ar:0.5625"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/fab-4-corner-bars.jpg" src="img/rc-jacketing/fab-4-corner-bars.sm.jpg" width="540" height="960" alt="Two roughened columns on their footings with new vertical bars standing at the corners" style="--ar:540 / 960"><span class="t-tag">Corner bars anchored in the footing with epoxy</span></div></div><div class="jline" style="--w:89%"><div class="jcell" style="--ar:0.5625"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/fab-5-jacket-cage.jpg" src="img/rc-jacketing/fab-5-jacket-cage.sm.jpg" width="540" height="960" alt="Complete reinforcement cage of the jacket around a roughened column" style="--ar:540 / 960"><span class="t-tag">Jacket cage tied around the column</span></div><div class="jcell" style="--ar:0.5625"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/fab-6-dowels.jpg" src="img/rc-jacketing/fab-6-dowels.sm.jpg" width="540" height="960" alt="Gloved hand pushing a hooked dowel bar through the jacket cage into the column" style="--ar:540 / 960"><span class="t-tag">Inserting the dowels</span></div><div class="jcell" style="--ar:0.8833"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/setup-t2m.jpg" src="img/rc-jacketing/setup-t2m.sm.jpg" width="848" height="960" alt="A white-painted column of 900 mm square section standing between two footings inside the testing machine" style="--ar:848 / 960"><span class="t-tag">A column in the testing machine</span></div></div></div>
+  <figcaption><b>Figure 2.</b> Building the jacket around an original column, and a column of the enlarged section in the Multi-Axial Testing System (MATS) at NCREE.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="rc-jacketing--3">What the tests showed</h2>
+  <p>Jacketing increased the peak lateral strength by about 140 to 160% and approximately doubled the drift capacity. The failure mode changed from shear to flexure in the columns with a shear span-to-depth ratio of 2.32, and only partly in those with a ratio of 1.67.</p>
+  <p>With dowels, the drift capacity matched that of the monolithic columns (Figure 3). The dowels raised the strength by only about 5%, but improved stiffness and ductility.</p>
+</section>
+
+<figure class="fig">
+  <div class="jrow"><div class="jline" style="--w:86%"><div class="jcell" style="--ar:0.3667"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-s1-o.jpg" src="img/rc-jacketing/end-s1-o.sm.jpg" width="352" height="960" alt="Short original column at the end of the test, with the concrete crushed and the bars exposed over most of its height" style="--ar:352 / 960"><span class="t-tag"><b>S1-O</b> Original</span></div><div class="jcell" style="--ar:0.5302"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-s2-m.jpg" src="img/rc-jacketing/end-s2-m.sm.jpg" width="509" height="960" alt="Short one-piece column at the end of the test, with spalling and exposed bars near the top" style="--ar:509 / 960"><span class="t-tag"><b>S2-M</b> Monolithic</span></div><div class="jcell" style="--ar:0.5365"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-s3-jcd.jpg" src="img/rc-jacketing/end-s3-jcd.sm.jpg" width="515" height="960" alt="Short jacketed column with dowels at the end of the test, with the jacket concrete spalled over the upper half" style="--ar:515 / 960"><span class="t-tag"><b>S3-JCD</b> Jacketed, dowels</span></div></div><div class="jline"><div class="jcell" style="--ar:0.5271"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-s4-jc.jpg" src="img/rc-jacketing/end-s4-jc.sm.jpg" width="506" height="960" alt="Short jacketed column without dowels at the end of the test, with the jacket concrete spalled and the hoops opened over most of its height" style="--ar:506 / 960"><span class="t-tag"><b>S4-JC</b> Jacketed, no dowels</span></div><div class="jcell" style="--ar:0.3302"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-t1-o.jpg" src="img/rc-jacketing/end-t1-o.sm.jpg" width="317" height="960" alt="Tall original column at the end of the test, with wide inclined cracks and crushed concrete at the top" style="--ar:317 / 960"><span class="t-tag"><b>T1-O</b> Original</span></div><div class="jcell" style="--ar:0.4125"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-t2-m.jpg" src="img/rc-jacketing/end-t2-m.sm.jpg" width="396" height="960" alt="Tall one-piece column at the end of the test, with damage concentrated at its two ends" style="--ar:396 / 960"><span class="t-tag"><b>T2-M</b> Monolithic</span></div><div class="jcell" style="--ar:0.3979"><img tabindex="0" role="button" decoding="async" loading="lazy" data-full="img/rc-jacketing/end-t3-jcd.jpg" src="img/rc-jacketing/end-t3-jcd.sm.jpg" width="382" height="960" alt="Tall jacketed column with dowels at the end of the test, with damage concentrated at its two ends" style="--ar:382 / 960"><span class="t-tag"><b>T3-JCD</b> Jacketed, dowels</span></div></div></div>
+  <figcaption><b>Figure 3.</b> The seven columns at the end of the tests. The four on the left are the short columns, governed by shear. The three on the right are the tall columns, governed by flexure.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="rc-jacketing--4">Where the work stands</h2>
+  <p>The results support the equivalent monolithic approach for large, squat, heavily loaded columns. The monolithicity factor for shear strength was about 1.0 with dowels and 0.95 without. For flexural strength, a factor of about 0.85 on the jacket materials accounted for interface slip. A manuscript is under submission.</p>
+  <p>An analytical method to estimate the strength of RC-jacketed columns is currently being developed. It is being validated against a larger database that covers the RC-jacketed column tests reported in the literature.</p>
+</section>
+
+<section class="t-col refs">
+  <h2 id="rc-jacketing--5">For more information</h2>
+  <h3>Outputs so far</h3>
+  <ol>
+    <li>Lin H, Joju J, Ou YC, Nhien TA, Lai YY. Seismic behavior and monolithicity of full-scale RC-jacketed columns at different shear span-to-depth ratios. Manuscript under submission, 2026.</li>
+  </ol>
+  <h3>Support</h3>
+  <ul>
+    <li>National Science and Technology Council (NSTC), Taiwan</li>
+    <li>Architecture and Building Research Institute, Taiwan</li>
+  </ul>
+</section>
+</div>
+<div class="t-figs"></div>
+<div class="t-more" hidden>
+  <p>Figures, continued</p>
+  <div class="t-more-list"></div>
+</div>
+</div>
+<nav class="t-pager" aria-label="More research pages"><a href="#intermediate-columns"><small>Previous</small>Intermediate seismic columns</a><a class="nx" href="#tendon-detensioning"><small>Next</small>Tendon de-tensioning</a></nav>
+</section>
+
+<!-- ======================= RESEARCH PAGE: tendon-detensioning ======================= -->
+<section class="page topic" id="tendon-detensioning" data-page data-parent="research">
+<a class="t-back" href="#research"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Research</a>
+<div class="t-layout">
+<div class="t-body">
+<div class="t-col t-head">
+  <h1>Controlled <span class="nb">De-tensioning</span> of Grouted External Prestressing Tendons</h1>
+</div>
+<section class="t-col">
+  <h2 id="tendon-detensioning--1">What exists</h2>
+  <p>External prestressing tendons are widely used in concrete box-girder bridges. Some of these tendons need to be replaced during the service life of the bridge, most often because of corrosion associated with grouting defects. Replacement requires the tendon to be de-tensioned first. A grouted tendon generally cannot be released at its anchorages, so it has to be cut along its length.</p>
+  <p>A stressed tendon stores a large amount of strain energy. For example, a tendon of 22 strands, about 45 m long and stressed to about 375 tf (3,680 kN), holds roughly 500 kJ. An uncontrolled cut inside a box girder would endanger the workers and the structure. Published experimental guidance on controlled de-tensioning is limited.</p>
+</section>
+
+<section class="t-col">
+  <h2 id="tendon-detensioning--2">What the project does</h2>
+  <p>The project has two parts. The first is the development of a de-tensioning device that carries the tendon force across the cut and releases it in a controlled manner. The second is a full-scale mock-up test at NCREE, in which the device and the cutting procedure are verified on a stressed, grouted tendon.</p>
+</section>
+
+<section class="t-col">
+  <h2 id="tendon-detensioning--3">The de-tensioning device</h2>
+  <p>The duct is opened and the grout removed at two positions, and the device clamps the strands directly on both sides of the cut location (Figure 1). Tie bars between the two clamps are then tensioned, which transfers tendon force from the segment between the clamps to the device. The tendon is cut between the clamps, and the force is released in stages.</p>
+  <p>The clamps act on the strands and not on the duct, so the grip is independent of the condition of the duct and the grout. Before the cut, the tie bars carry only part of the tendon force. The force in the tendon outside the clamps equals the force in the tie bars plus the force that remains in the segment between the clamps. The remaining force transfers to the device when the segment is cut. The slip of each clamp on the strands is measured while the tie bars are tensioned, and the cut proceeds only if the slip is within the acceptance limit.</p>
+</section>
+
+<figure class="fig" data-lead>
+  <div class="jrow" style="max-width:50%"><div class="jline"><div class="jcell" style="--ar:0.9172"><img tabindex="0" role="button" decoding="async" loading="lazy" class="dg" src="img/tendon-detensioning/concept.png" width="1185" height="1292" alt="Five sketches of a tendon: the duct opened at two places, a device clamped on the strands with tie bars, the tie bars tensioned, the tendon cut between the clamps, and the two halves moving apart" style="--ar:1185 / 1292"></div></div></div>
+  <figcaption><b>Figure 1.</b> Concept of controlled de-tensioning. From top: the duct is opened and the grout removed, the device grips the strands, the tie bars are tensioned and take over part of the force, the tendon is cut, and the force is lowered in stages.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="tendon-detensioning--4">The test bed</h2>
+  <p>The tendon is stressed in a self-reacting steel frame designed for these tests (Figure 2). Two steel struts tie the reaction blocks together, so the tendon force is balanced inside the frame and the strong floor only supports it. The frame is modular and reusable, and is designed for more than the breaking load of the tendon. The specimen is a full-scale grouted tendon, with strand, anchorage, duct and force level representative of external tendons in box-girder bridges.</p>
+</section>
+
+<figure class="fig">
+  <div class="jrow"><div class="jline"><div class="jcell" style="--ar:2.5388"><img tabindex="0" role="button" decoding="async" loading="lazy" class="dg" data-full="img/tendon-detensioning/testbed-full.png" data-cap="Test bed: plan, elevation, reaction block and section at the device. Dimensions in metres." data-tall src="img/tendon-detensioning/testbed-plan.png" width="1800" height="709" alt="Plan of the test bed: a tendon stressed between two reaction blocks that are tied together by two steel struts, with a de-tensioning device at mid-length and barrier walls at both ends" style="--ar:1800 / 709"></div></div></div>
+  <figcaption><b>Figure 2.</b> Plan of the test bed. The tendon (magenta) is stressed between two reaction blocks, which are tied together by two steel struts. The de-tensioning device is shown in outline. Dimensions in metres. Select the drawing to see the elevation and details.</figcaption>
+</figure>
+
+<section class="t-col">
+  <h2 id="tendon-detensioning--5">Where the work stands</h2>
+  <p>Two full-scale tests are planned. In one, the whole section is cut in a single pass by a remotely operated saw. In the other, the strands are cut one at a time. The results will be used to assess the device and to prepare a standard operating procedure for de-tensioning grouted external tendons. The test bed has been designed, and the detailed design of the device is in progress.</p>
+</section>
+</div>
+<div class="t-figs"></div>
+<div class="t-more" hidden>
+  <p>Figures, continued</p>
+  <div class="t-more-list"></div>
+</div>
+</div>
+<nav class="t-pager" aria-label="More research pages"><a href="#rc-jacketing"><small>Previous</small>RC jacketing retrofit</a><a class="nx" href="#research"><small>Back to</small>All research</a></nav>
+</section>
+
+<!-- ======================= GALLERY ======================= -->
+<section class="page" id="gallery" data-page>
+  <div class="page-head">
+    <p class="eyebrow">Gallery</p>
+    <h1>Videos from the laboratory</h1>
+  </div>
+  <div class="vid-list">
+    <article class="vid">
+      <h2>Exterior RCS joint cyclic tests: high and low axial compression in the column</h2>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/H9fMdjXToSo?rel=0" title="Exterior RCS joint cyclic tests: high and low axial compression in the column" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/H9fMdjXToSo" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#new-rcs">Related research: New-RCS frames</a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related publication</p>
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Chia-Chi Chang (2025)</p>
+        <p class="ptitle">Influence of axial compression on the bearing behavior of high-strength reinforced concrete column and steel beam (New-RCS) joint</p>
+        <p class="venue"><i>Engineering Structures</i>, Vol. 345, 121447</p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2025.121447" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2025.121447</a>
+      </div>
+    </article>
+    <article class="vid">
+      <h2>Cyclic response of shear-critical RC columns: rectilinear ties and five-spiral reinforcement</h2>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/9-UoGvz-IVI?rel=0" title="Cyclic response of shear-critical RC columns: rectilinear ties and five-spiral reinforcement" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/9-UoGvz-IVI" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#steel-strands">Related research: Unstressed steel strands</a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related publication</p>
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Wen-Chi Hsu (2022)</p>
+        <p class="ptitle">Cyclic behavior of shear-critical concrete columns with unstressed steel strands as longitudinal reinforcement</p>
+        <p class="venue"><i>Engineering Structures</i>, Vol. 264, 114465</p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2022.114465" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2022.114465</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= PUBLICATIONS ======================= -->
+<section class="page" id="publications" data-page>
+  <div class="page-head">
+    <p class="eyebrow">Publications</p>
+    <h1>Journal articles and conference papers</h1>
+    <p class="pub-links"><a href="https://scholar.google.com/citations?user=uV5lTtAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="https://www.researchgate.net/profile/Jones-Joju" target="_blank" rel="noopener">ResearchGate <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="https://orcid.org/0000-0002-2668-1831" target="_blank" rel="noopener">ORCID <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Journals</h2>
+    <ol class="pubs">
+      <li class="pub"><span class="yr">2026</span><div class="cite">
+        <p class="authors">Petr Havlásek, <strong>Jones Joju</strong>, Pavel Reiterman, Yu-Chen Ou</p>
+        <p class="ptitle">Bearing capacity of spiral-reinforced concrete at the free edge: Experimental and numerical evidence for an additive bearing strength approach</p>
+        <p class="venue"><i>Engineering Structures</i><span class="loc">Vol. 369 · 123830</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2026.123830" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2026.123830</a>
+      </div></li>
+      <li class="pub"><span class="yr">2025</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Chia-Chi Chang</p>
+        <p class="ptitle">Influence of axial compression on the bearing behavior of high-strength reinforced concrete column and steel beam (New-RCS) joint</p>
+        <p class="venue"><i>Engineering Structures</i><span class="loc">Vol. 345 · 121447</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2025.121447" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2025.121447</a>
+      </div></li>
+      <li class="pub"><span class="yr">2025</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Hsiang-Chih Tsai, Jui-Chen Wang</p>
+        <p class="ptitle">Seismic performance of through-column beam-column joints for composite reinforced concrete-steel (RCS) frames with circular high-strength columns</p>
+        <p class="venue"><i>Engineering Structures</i><span class="loc">Vol. 342 · 120884</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2025.120884" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2025.120884</a>
+      </div></li>
+      <li class="pub"><span class="yr">2025</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Wei-Lun Wang</p>
+        <p class="ptitle">Composite RCS joint designs for circular high-strength reinforced concrete columns</p>
+        <p class="venue"><i>Journal of Building Engineering</i><span class="loc">Vol. 104 · 112233</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.jobe.2025.112233" target="_blank" rel="noopener">doi:10.1016/j.jobe.2025.112233</a>
+      </div></li>
+      <li class="pub"><span class="yr">2024</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Bo-Cheng Lai</p>
+        <p class="ptitle">Seismic behavior of eccentric new RCS joints with through columns</p>
+        <p class="venue"><i>Engineering Structures</i><span class="loc">Vol. 301 · 117266</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2023.117266" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2023.117266</a>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, Nguyen Van Bao Nguyen, <strong>Jones Joju</strong>, Jui-Chen Wang</p>
+        <p class="ptitle">Seismic behavior of concentric and eccentric New-RCS through-beam joints</p>
+        <p class="venue"><i>Journal of Building Engineering</i><span class="loc">Vol. 76 · 107357</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.jobe.2023.107357" target="_blank" rel="noopener">doi:10.1016/j.jobe.2023.107357</a>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Bo-Cheng Lai, Jui-Chen Wang</p>
+        <p class="ptitle">Development and seismic performance evaluation of New high strength reinforced concrete column and steel beam (New-RCS) joint</p>
+        <p class="venue"><i>Engineering Structures</i><span class="loc">Vol. 288 · 116186</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2023.116186" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2023.116186</a>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Meng-Yi Hsieh</p>
+        <p class="ptitle">Seismic behavior of reinforced concrete beam-column joints with unstressed steel strands fully or partially used for beam longitudinal reinforcement</p>
+        <p class="venue"><i>Journal of Building Engineering</i><span class="loc">Vol. 67 · 105932</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.jobe.2023.105932" target="_blank" rel="noopener">doi:10.1016/j.jobe.2023.105932</a>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Rupen Goswami</p>
+        <p class="ptitle">Simplified design approaches for panel zones in steel special moment frame buildings</p>
+        <p class="venue"><i>Proceedings of the Institution of Civil Engineers: Structures and Buildings</i><span class="loc">Vol. 176 / No. 9 / pp. 677–693</span></p>
+        <a class="doi" href="https://doi.org/10.1680/jstbu.21.00034" target="_blank" rel="noopener">doi:10.1680/jstbu.21.00034</a>
+      </div></li>
+      <li class="pub"><span class="yr">2022</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Yi-Ching Liu</p>
+        <p class="ptitle">Cyclic behavior of reinforced concrete columns with unstressed steel strands as longitudinal reinforcement</p>
+        <p class="venue"><i>ASCE Journal of Structural Engineering</i><span class="loc">Vol. 148 / No. 9 / 04022125</span></p>
+        <a class="doi" href="https://doi.org/10.1061/(ASCE)ST.1943-541X.0003426" target="_blank" rel="noopener">doi:10.1061/(ASCE)ST.1943-541X.0003426</a>
+      </div></li>
+      <li class="pub"><span class="yr">2022</span><div class="cite">
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Wen-Chi Hsu</p>
+        <p class="ptitle">Cyclic behavior of shear-critical concrete columns with unstressed steel strands as longitudinal reinforcement</p>
+        <p class="venue"><i>Engineering Structures</i><span class="loc">Vol. 264 · 114465</span></p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2022.114465" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2022.114465</a>
+      </div></li>
+      <li class="pub"><span class="yr">2020</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Rupen Goswami</p>
+        <p class="ptitle">Behaviour of steel special moment resisting frame buildings designed using current Indian code</p>
+        <p class="venue"><i>Journal of Structural Engineering (Madras)</i><span class="loc">Vol. 47 / No. 1 / pp. 36–54</span></p>
+      </div></li>
+      <li class="pub"><span class="yr">2017</span><div class="cite">
+        <p class="authors">P. V. Nidheesh, Praveen Thomas, Kishore A. Nair, <strong>Jones Joju</strong>, P. Aswathy, R. Jinisha, George K. Varghese, R. Gandhimathi</p>
+        <p class="ptitle">Potential use of Hibiscus rosa-sinensis leaf extract for the destabilization of turbid water</p>
+        <p class="venue"><i>Water, Air, &amp; Soil Pollution</i><span class="loc">Vol. 228 · 51</span></p>
+        <a class="doi" href="https://doi.org/10.1007/s11270-016-3232-1" target="_blank" rel="noopener">doi:10.1007/s11270-016-3232-1</a>
+      </div></li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Conferences</h2>
+    <ol class="pubs">
+      <li class="pub"><span class="yr">2025</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou</p>
+        <p class="ptitle">Development of high-strength reinforced concrete column and steel beam (New-RCS) structural system</p>
+        <p class="venue"><i>First International Conference on Engineering Structures</i><span class="loc">Lecture Notes in Civil Engineering · pp. 344–354</span></p>
+        <a class="doi" href="https://doi.org/10.1007/978-981-96-4698-2_33" target="_blank" rel="noopener">doi:10.1007/978-981-96-4698-2_33</a>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Bo-Cheng Lai</p>
+        <p class="ptitle">Analytical and experimental joint force-deformation response evaluation of eccentric New RCS joints</p>
+        <p class="venue"><i>TCI 2023 Conference on Concrete Engineering</i><span class="loc">Taipei, Taiwan</span></p>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Wei-Lun Wang</p>
+        <p class="ptitle">Development and seismic behaviour evaluation of RCS joints with circular columns</p>
+        <p class="venue"><i>SEEBUS 2023, Japan-Korea-Taiwan Joint Seminar on Earthquake Engineering for Building Structures</i></p>
+      </div></li>
+      <li class="pub"><span class="yr">2022</span><div class="cite">
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Yi-Ching Liu, Wen-Chi Hsu, Meng-Yi Hsieh</p>
+        <p class="ptitle">Unstressed steel strands as longitudinal reinforcement in reinforced concrete elements</p>
+        <p class="venue"><i>8th Asia Conference on Earthquake Engineering (8ACEE)</i><span class="loc">Taipei, Taiwan</span></p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section class="page" id="contact" data-page>
+  <div class="page-head">
+    <p class="eyebrow">Contact</p>
+    <h1>Email and address</h1>
+  </div>
+
+  <div class="contact-grid">
+    <div class="card">
+      <h3>Email</h3>
+      <div class="email-line">
+        <span class="email" id="email-ntu">jonesjoju@ntu.edu.tw</span>
+        <button class="copy" type="button" data-copy="email-ntu" aria-label="Copy NTU email address">Copy</button>
+      </div>
+      <div class="email-line">
+        <span class="email" id="email-gmail">mjonesjoju@gmail.com</span>
+        <button class="copy" type="button" data-copy="email-gmail" aria-label="Copy Gmail address">Copy</button>
+      </div>
+      <h3 style="margin-top:0.8rem">Profiles</h3>
+      <div class="links">
+        <a href="https://orcid.org/0000-0002-2668-1831" target="_blank" rel="noopener">ORCID <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=uV5lTtAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <a href="https://www.researchgate.net/profile/Jones-Joju" target="_blank" rel="noopener">ResearchGate <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Office address</h3>
+      <address>
+        Jones Joju<br>
+        Room 1102, National Center for Research on Earthquake Engineering (NCREE)<br>
+        No. 200, Sec. 3, Xinhai Road, Da’an District<br>
+        Taipei 106219, Taiwan
+      </address>
+      <p class="detail">Post-Doctoral Fellow, Department of Civil Engineering, National Taiwan University.</p>
+    </div>
+  </div>
+
+  <figure class="skyline contact-view"><img src="img/taipei-sunrise.jpg" width="2400" height="574" loading="lazy" alt="Sunrise over Taipei, with Taipei 101 on the left and green hills on the right"></figure>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <address>
+      <strong>Jones Joju</strong><br>
+      Post-Doctoral Fellow, Department of Civil Engineering, National Taiwan University<br>
+      Office: Room 1102, NCREE, No. 200, Sec. 3, Xinhai Road, Taipei 106219, Taiwan
+    </address>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="stamp">Last updated December 2026</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox" aria-label="Enlarged figure">
+  <button class="lb-close" type="button">Close</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks = document.querySelectorAll('[data-nav]');
+  var nav = document.getElementById('site-nav');
+  var btn = document.getElementById('menu-btn');
+
+  function setMenu(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    nav.classList.toggle('open', open);
+  }
+
+  function show(scroll) {
+    var id = (location.hash || '').slice(1);
+    if (!pages.some(function (p) { return p.id === id; })) id = 'about';
+    var navId = id;
+    pages.forEach(function (p) {
+      p.hidden = p.id !== id;
+      if (p.id === id && p.dataset.parent) navId = p.dataset.parent;
+    });
+    Array.prototype.forEach.call(navLinks, function (a) {
+      if (a.getAttribute('href') === '#' + navId) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    setMenu(false);
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  btn.addEventListener('click', function () {
+    setMenu(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  window.addEventListener('hashchange', function () { show(true); });
+  show(false);
+
+  // Figures: select a photo or drawing to see it large
+  var lb = document.getElementById('lightbox');
+  if (lb && typeof lb.showModal === 'function') {
+    var lbImg = lb.querySelector('img');
+    var lbCap = lb.querySelector('figcaption');
+    var enlarge = function (img) {
+      var cell = img.closest('.cell, .jcell');
+      var tag = cell ? cell.querySelector('.t-tag') : null;
+      var fig = img.closest('figure.fig');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      // a label of several lines reads as one line, its items set apart
+      var say = function (el) {
+        var c = el.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll('br'), function (x) { x.replaceWith(' \u00b7 '); });
+        var ls = c.querySelectorAll('.l');
+        return ls.length ? Array.prototype.map.call(ls, function (x) { return x.textContent.trim(); }).filter(Boolean).join(' \u00b7 ') : c.textContent;
+      };
+      var text = img.dataset.cap || (tag ? say(tag) : (cap ? cap.textContent : ''));
+      lbImg.src = img.dataset.full || img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = text.trim();
+      lb.classList.toggle('tall', img.hasAttribute('data-tall'));
+      lb.showModal();
+    };
+    document.addEventListener('click', function (e) {
+      var img = e.target.closest ? e.target.closest('.topic figure.fig img') : null;
+      if (img) enlarge(img);
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.topic figure.fig img')) {
+        e.preventDefault();
+        enlarge(e.target);
+      }
+    });
+    lb.addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('close', function () { lbImg.removeAttribute('src'); });
+    window.addEventListener('hashchange', function () { if (lb.open) lb.close(); });
+  }
+
+  // Topic pages on wide screens: the text runs on the left and the figures stand on the right,
+  // each as near as it can be to the text that cites it. Figures that do not fit follow the text.
+  // Without this script, and on narrow screens, the figures stay in the text where they are cited.
+  var splitAt = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : null;
+  if (splitAt && 'ResizeObserver' in window) {
+    Array.prototype.forEach.call(document.querySelectorAll('.t-layout'), function (lay) {
+      var text = lay.querySelector('.t-body');
+      var side = lay.querySelector('.t-figs');
+      var more = lay.querySelector('.t-more');
+      var moreList = lay.querySelector('.t-more-list');
+      var figs = Array.prototype.slice.call(text.querySelectorAll('figure.fig'));
+      if (!figs.length) return;
+      // a hidden marker keeps each figure's place in the text
+      var marks = figs.map(function (f) {
+        var m = document.createElement('span');
+        m.hidden = true;
+        f.parentNode.insertBefore(m, f);
+        return m;
+      });
+      var isMark = function (e) { return marks.indexOf(e) !== -1; };
+      // distance from the top of the text to the paragraph that comes just before the figure
+      var citedAt = function (m, f) {
+        // a figure may name the paragraph or heading it belongs beside
+        if (f.hasAttribute('data-lead')) return 0;           // an opening figure: as high as it can go
+        var named = f.dataset.at ? document.getElementById(f.dataset.at) : null;
+        if (named && text.contains(named)) {
+          var cs = getComputedStyle(named);
+          return named.getBoundingClientRect().top - text.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + (/^H\d$/.test(named.tagName) ? 4 : 6);
+        }
+        var e = m.previousElementSibling;
+        while (e && isMark(e)) e = e.previousElementSibling;
+        if (!e) {
+          if (m.parentNode === text) return 0;
+          e = m.parentNode;
+        } else {
+          while (e.classList.contains('t-col')) {
+            var c = e.lastElementChild;
+            while (c && isMark(c)) c = c.previousElementSibling;
+            if (!c) break;
+            e = c;
+          }
+        }
+        if (e.closest('.t-head')) return 0;
+        return e.getBoundingClientRect().top - text.getBoundingClientRect().top + 6;
+      };
+      var place = function () {
+        if (!lay.classList.contains('split') || !lay.offsetParent) return;
+        var held = lay.contains(document.activeElement) ? document.activeElement : null;
+        figs.forEach(function (f) { f.style.marginTop = ''; side.appendChild(f); });
+        var H = text.offsetHeight;
+        var gap = 2.25 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        var hs = figs.map(function (f) { return f.offsetHeight; });
+        var want = figs.map(function (f, k) { return citedAt(marks[k], f); });
+        // a pinned figure never starts above its place; the others may move up to make room
+        var pin = figs.map(function (f) { return f.hasAttribute('data-pin'); });
+        // the highest each figure can start, and how many fit beside the text
+        var n = 0, bottom = 0, early = [], i;
+        while (n < figs.length) {
+          var e0 = n ? bottom + gap : 0;
+          if (pin[n]) e0 = Math.max(e0, want[n]);
+          if (n && e0 + hs[n] > H) break;
+          early[n] = e0; bottom = e0 + hs[n]; n++;
+        }
+        for (i = n; i < figs.length; i++) moreList.appendChild(figs[i]);
+        more.hidden = n === figs.length;
+        // the lowest each figure may start for the ones after it to still fit, and to leave a pinned one in place
+        var latest = [], t = H;
+        for (i = n - 1; i >= 0; i--) {
+          latest[i] = t - hs[i];
+          if (pin[i]) latest[i] = Math.min(latest[i], early[i]);
+          t = latest[i] - gap;
+        }
+        bottom = 0;
+        for (i = 0; i < n; i++) {
+          var lo = i ? bottom + gap : 0;
+          var top = Math.max(lo, Math.min(want[i], latest[i]));
+          figs[i].style.marginTop = (top - bottom) + 'px';
+          bottom = top + hs[i];
+        }
+        // moving a figure drops the keyboard focus from a photo inside it
+        if (held && document.activeElement !== held && held.focus) held.focus({ preventScroll: true });
+      };
+      var mode = function () {
+        var on = splitAt.matches;
+        if (on !== lay.classList.contains('split')) {
+          lay.classList.toggle('split', on);
+          if (on) figs.forEach(function (f) { side.appendChild(f); });
+          else {
+            figs.forEach(function (f, i) { f.style.marginTop = ''; marks[i].parentNode.insertBefore(f, marks[i].nextSibling); });
+            more.hidden = true;
+          }
+        }
+        place();
+      };
+      if (splitAt.addEventListener) splitAt.addEventListener('change', mode); else splitAt.addListener(mode);
+      new ResizeObserver(place).observe(text);
+      window.addEventListener('load', place);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      mode();
+    });
+  }
+
+  // Copy email addresses
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (copyBtn) {
+    var emailEl = document.getElementById(copyBtn.dataset.copy);
+    copyBtn.addEventListener('click', function () {
+      var text = emailEl.textContent.trim();
+      function selectIt() {
+        var r = document.createRange();
+        r.selectNodeContents(emailEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        copyBtn.textContent = 'Selected';
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+        }, selectIt);
+      } catch (e) { selectIt(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
