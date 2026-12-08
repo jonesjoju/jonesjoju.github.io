@@ -116,6 +116,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 main.wrap { padding-block: 3rem 4.5rem; }
 .page { display: grid; gap: 3rem; }
 .page > * { min-width: 0; }
+#about:not([hidden]) + #research:not([hidden]) { margin-top: 4.5rem; padding-top: 3.5rem; border-top: 1px solid var(--line); }
 .block { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
 
 .eyebrow {
@@ -479,13 +480,15 @@ address { font-style: normal; line-height: 1.6; }
 .links { display: grid; gap: 0.4rem; }
 .vid-list { display: grid; gap: 3rem; margin-top: 0.5rem; }
 .vid { display: grid; gap: 0.9rem; max-width: 64rem; }
-.vid h2 { font: 600 var(--step-1)/1.3 var(--f-display); }
+.vid h3 { font: 600 var(--step-1)/1.3 var(--f-display); }
 .vid-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vid-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
 .vid-links a { display: inline-flex; align-items: center; gap: 0.35rem; }
 .vid-pub { display: grid; gap: 0.3rem; justify-items: start; margin-top: 0.4rem; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 4px 4px 0; }
 .vid-pub .eyebrow { margin-bottom: 0.2rem; }
+.vid-ref { display: grid; gap: 0.3rem; justify-items: start; }
+.vid-ref + .vid-ref { margin-top: 0.6rem; padding-top: 0.8rem; border-top: 1px solid var(--line); justify-self: stretch; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
 .pub-links a { display: inline-flex; align-items: center; gap: 0.35rem; }
 .links a { display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; }
@@ -1046,7 +1049,7 @@ img { max-width: 100%; }
   <h2 id="steel-strands--1">What existed</h2>
   <p>Design codes limit the strength of reinforcing steel. For special moment frames, ACI 318 limits the yield strength of longitudinal reinforcement to 550 MPa (Grade 80). With conventional Grade 420 bars, reinforced concrete members need large amounts of steel, which leads to reinforcement congestion. High-strength deformed bars are one answer, and they have been studied for three decades. However, they are still not readily available in many countries.</p>
   <p>Seven-wire steel strands, by contrast, are available almost everywhere, because they are the standard material for prestressing. A Grade 1860 strand is about four times as strong as a Grade 420 bar in tension. In Taiwan, it costs about 40% less per unit of strength. Using strands without prestressing, as ordinary reinforcement, could therefore reduce the steel quantity, relieve reinforcement congestion and lower the cost.</p>
-  <p>However, the idea is not suited to every member. Concrete reaches its peak compressive stress at a strain of about 0.002 to 0.003 and crushes soon after. At such strains, the stress in the longitudinal steel is no more than about 400 to 600 MPa, whatever its grade. A Grade 1860 strand yields at a strain of about 0.009, so it is far below its strength when the concrete fails. In a column under high axial compression, the concrete therefore governs the strength, and high-strength steel adds little. The intended use is in columns with axial load below the balanced point, and in beams. Seismic design prefers such columns because they are more ductile. Their flexural strength is controlled by the reinforcement in tension, so the tensile strength of the strands can be used.</p>
+  <p>However, the idea is not suited to every member. Concrete reaches its peak compressive stress at a strain of about 0.002 to 0.003 and crushes soon after. At such strains, the stress in the longitudinal steel is no more than about 400 to 600 MPa, whatever its grade. A Grade 1860 strand yields at a strain of about 0.009, so it is far below its strength when the concrete fails. In a column under high axial compression, the concrete therefore governs the strength, and high-strength steel adds little. The intended use is in columns with axial load below the balanced point. Seismic design prefers such columns because they are more ductile. Their flexural strength is controlled by the reinforcement in tension, so the tensile strength of the strands can be used.</p>
   <p>Before this program, the idea had been examined only in a few beam tests. Three questions were open for seismic design:</p>
   <ul>
     <li><strong>Seismic behaviour.</strong> No tests existed on columns or beam-column joints with strands as the longitudinal reinforcement. Their drift capacity, energy dissipation and shear behaviour were unknown.</li>
@@ -1662,11 +1665,14 @@ img { max-width: 100%; }
 <section class="page" id="gallery" data-page>
   <div class="page-head">
     <p class="eyebrow">Gallery</p>
-    <h1>Videos from the laboratory</h1>
+    <h1>Videos</h1>
   </div>
+
+  <div class="block">
+    <h2 class="section">Laboratory tests</h2>
   <div class="vid-list">
     <article class="vid">
-      <h2>Exterior RCS joint cyclic tests: high and low axial compression in the column</h2>
+      <h3>Exterior RCS joint cyclic tests: high and low axial compression in the column</h3>
       <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/H9fMdjXToSo?rel=0" title="Exterior RCS joint cyclic tests: high and low axial compression in the column" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
       <p class="vid-links"><a href="https://youtu.be/H9fMdjXToSo" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#new-rcs">Related research: New-RCS frames</a></p>
       <div class="vid-pub">
@@ -1678,9 +1684,65 @@ img { max-width: 100%; }
       </div>
     </article>
     <article class="vid">
-      <h2>Cyclic response of shear-critical RC columns: rectilinear ties and five-spiral reinforcement</h2>
-      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/9-UoGvz-IVI?rel=0" title="Cyclic response of shear-critical RC columns: rectilinear ties and five-spiral reinforcement" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <p class="vid-links"><a href="https://youtu.be/9-UoGvz-IVI" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#steel-strands">Related research: Unstressed steel strands</a></p>
+      <h3>Circular through-beam RCS joint with long stub</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/XRshFdUg_x8?rel=0" title="Circular through-beam RCS joint with long stub" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/XRshFdUg_x8" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#new-rcs">Related research: New-RCS frames</a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related publication</p>
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Wei-Lun Wang (2025)</p>
+        <p class="ptitle">Composite RCS joint designs for circular high-strength reinforced concrete columns</p>
+        <p class="venue"><i>Journal of Building Engineering</i>, Vol. 104, 112233</p>
+        <a class="doi" href="https://doi.org/10.1016/j.jobe.2025.112233" target="_blank" rel="noopener">doi:10.1016/j.jobe.2025.112233</a>
+      </div>
+    </article>
+    <article class="vid">
+      <h3>Cyclic test of New-RCS beam-column joints: through-beam and through-column (IJBHO and FIEB)</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/aWPpFxdor5g?rel=0" title="Cyclic test of New-RCS beam-column joints: through-beam and through-column (IJBHO and FIEB)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/aWPpFxdor5g" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#new-rcs">Related research: New-RCS frames</a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related publications</p>
+        <div class="vid-ref">
+          <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Bo-Cheng Lai, Jui-Chen Wang (2023)</p>
+          <p class="ptitle">Development and seismic performance evaluation of New high strength reinforced concrete column and steel beam (New-RCS) joint</p>
+          <p class="venue"><i>Engineering Structures</i>, Vol. 288, 116186</p>
+          <a class="doi" href="https://doi.org/10.1016/j.engstruct.2023.116186" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2023.116186</a>
+        </div>
+        <div class="vid-ref">
+          <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Bo-Cheng Lai (2024)</p>
+          <p class="ptitle">Seismic behavior of eccentric new RCS joints with through columns</p>
+          <p class="venue"><i>Engineering Structures</i>, Vol. 301, 117266</p>
+          <a class="doi" href="https://doi.org/10.1016/j.engstruct.2023.117266" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2023.117266</a>
+        </div>
+      </div>
+    </article>
+    <article class="vid">
+      <h3>Cyclic tests of RCS through-column joints: through-tube (TTSH) and through-diaphragm (TDSH)</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/Y5b8XC-rDk0?rel=0" title="Cyclic tests of RCS through-column joints: through-tube (TTSH) and through-diaphragm (TDSH)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/Y5b8XC-rDk0" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#new-rcs">Related research: New-RCS frames</a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related publication</p>
+        <p class="authors"><strong>Jones Joju</strong>, Yu-Chen Ou, Hsiang-Chih Tsai, Jui-Chen Wang (2025)</p>
+        <p class="ptitle">Seismic performance of through-column beam-column joints for composite reinforced concrete-steel (RCS) frames with circular high-strength columns</p>
+        <p class="venue"><i>Engineering Structures</i>, Vol. 342, 120884</p>
+        <a class="doi" href="https://doi.org/10.1016/j.engstruct.2025.120884" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2025.120884</a>
+      </div>
+    </article>
+    <article class="vid">
+      <h3>Cyclic test of RC columns: deformed bars and unstressed steel strands as longitudinal reinforcement</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/nKWcMQW1wsk?rel=0" title="Cyclic test of RC columns: deformed bars and unstressed steel strands as longitudinal reinforcement" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/nKWcMQW1wsk" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#steel-strands">Related research: Unstressed steel strands</a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related publication</p>
+        <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Yi-Ching Liu (2022)</p>
+        <p class="ptitle">Cyclic behavior of reinforced concrete columns with unstressed steel strands as longitudinal reinforcement</p>
+        <p class="venue"><i>ASCE Journal of Structural Engineering</i>, Vol. 148, No. 9, 04022125</p>
+        <a class="doi" href="https://doi.org/10.1061/(ASCE)ST.1943-541X.0003426" target="_blank" rel="noopener">doi:10.1061/(ASCE)ST.1943-541X.0003426</a>
+      </div>
+    </article>
+    <article class="vid">
+      <h3>Cyclic response of shear-critical RC columns: rectilinear ties and five-spiral reinforcement</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/ghWLMK_36YA?rel=0" title="Cyclic response of shear-critical RC columns: rectilinear ties and five-spiral reinforcement" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/ghWLMK_36YA" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#steel-strands">Related research: Unstressed steel strands</a></p>
       <div class="vid-pub">
         <p class="eyebrow">Related publication</p>
         <p class="authors">Yu-Chen Ou, <strong>Jones Joju</strong>, Wen-Chi Hsu (2022)</p>
@@ -1689,6 +1751,33 @@ img { max-width: 100%; }
         <a class="doi" href="https://doi.org/10.1016/j.engstruct.2022.114465" target="_blank" rel="noopener">doi:10.1016/j.engstruct.2022.114465</a>
       </div>
     </article>
+    <article class="vid">
+      <h3>Intermediate seismic column with axial load release: full-scale cyclic test</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/jEChbnPVKbk?rel=0" title="Intermediate seismic column with axial load release: full-scale cyclic test" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/jEChbnPVKbk" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related research</p>
+        <p class="ptitle">This test is part of our research project, <a href="#intermediate-columns">Intermediate Seismic Columns with Axial Load Release</a>.</p>
+        <p class="authors">The manuscript is under review.</p>
+      </div>
+    </article>
+  </div>
+  </div>
+
+  <div class="block">
+    <h2 class="section">Construction site</h2>
+  <div class="vid-list">
+    <article class="vid">
+      <h3>On-site construction: 27-storey New-RCS office tower in Nangang, Taipei, by Ruentex Engineering and Construction</h3>
+      <div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/Nm77dWqJgLE?rel=0" title="On-site construction: 27-storey New-RCS office tower in Nangang, Taipei, by Ruentex Engineering and Construction" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vid-links"><a href="https://youtu.be/Nm77dWqJgLE" target="_blank" rel="noopener">Watch on YouTube <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
+      <div class="vid-pub">
+        <p class="eyebrow">Related research</p>
+        <p class="ptitle">The joint details developed in our research project, <a href="#new-rcs">High-Strength RC Column and Steel Beam (New-RCS) Frames for High-Rise Buildings</a>, were used in this building.</p>
+        <p class="authors">Video by Ruentex Engineering and Construction Co., Ltd.</p>
+      </div>
+    </article>
+  </div>
   </div>
 </section>
 
@@ -1893,7 +1982,8 @@ img { max-width: 100%; }
     if (!pages.some(function (p) { return p.id === id; })) id = 'about';
     var navId = id;
     pages.forEach(function (p) {
-      p.hidden = p.id !== id;
+      // on the front page the Research page follows the About content
+      p.hidden = !(p.id === id || (id === 'about' && p.id === 'research'));
       if (p.id === id && p.dataset.parent) navId = p.dataset.parent;
     });
     Array.prototype.forEach.call(navLinks, function (a) {
